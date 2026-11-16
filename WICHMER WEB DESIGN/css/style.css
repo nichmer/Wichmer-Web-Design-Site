@@ -332,7 +332,7 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
   100%{ transform: translate(-10%, 9%) rotate(-15deg) scale(1.1); }
 }
 .hero .accent{ color: var(--color-cta-bg); }
-.hero .eyebrow{ color: var(--color-ink); }
+.hero .eyebrow{ color: var(--color-ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .hero-badges svg{ color: var(--color-mustard); }
 .hero .btn-ghost:hover{ color: var(--color-teal-deep); }
 .hero-grid{
