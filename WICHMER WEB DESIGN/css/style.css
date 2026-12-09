@@ -52,7 +52,7 @@ body{
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -187,7 +187,7 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding-block: .9rem;
+  padding-block: .65rem;
 }
 
 .header-ticker{
@@ -199,7 +199,7 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
   display: inline-flex;
   align-items: center;
   gap: 1.75rem;
-  padding-block: .5rem;
+  padding-block: .4rem;
   white-space: nowrap;
   animation: marquee 20s linear infinite;
   will-change: transform;
@@ -294,7 +294,7 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 .hero{
   position: relative;
   z-index: 0;
-  padding-block: var(--space-6) var(--space-7);
+  padding-block: var(--space-5) var(--space-5);
   overflow: clip;
   background: var(--color-teal);
   --color-ink: #F6F3EA;
@@ -349,21 +349,21 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 .hero-sub{
   font-size: 1.125rem;
   max-width: 46ch;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .hero-actions{
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .hero-proof{
   display: flex;
   align-items: center;
   gap: .85em;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 .hero-proof img{
   width: 44px; height: 44px;
@@ -396,13 +396,13 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 .hero-badges svg{ color: var(--color-teal); width: 1.15em; height: 1.15em; }
 
 /* ---------- Services ---------- */
-.services{ padding-block: var(--space-7); border-top: 1px solid var(--color-border); }
+.services{ padding-block: 3.5rem; border-top: 1px solid var(--color-border); }
 
 .service-grid{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-3);
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
 }
 
 .service-card{
@@ -454,10 +454,18 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 .service-card.featured .feature-list li::before{ background: var(--color-orange); }
 
 /* ---------- Process ---------- */
-.process{ padding-block: var(--space-7); border-top: 1px solid var(--color-border); }
+.process{
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--color-border);
+  background:
+    radial-gradient(55% 45% at 12% 18%, rgba(217,125,70,.20), transparent 70%),
+    radial-gradient(50% 45% at 88% 82%, rgba(51,86,76,.22), transparent 70%);
+}
 
 .steps{
-  margin-top: var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-4);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-3);
@@ -465,6 +473,7 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
   position: relative;
 }
 .steps::before{
+  display: none;
   content: "";
   position: absolute;
   top: 22px;
@@ -474,7 +483,17 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
   background: var(--color-border);
   z-index: 0;
 }
-.step{ position: relative; z-index: 1; }
+.step{
+  position: relative;
+  z-index: 1;
+  padding: var(--space-3);
+  background: rgba(255,255,255,.5);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 10px 28px -14px rgba(20,20,15,.28), inset 0 1px 0 rgba(255,255,255,.9);
+}
 .step-num{
   display: inline-flex;
   align-items: center;
@@ -493,7 +512,7 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 
 /* ---------- CTA band ---------- */
 .cta-band{
-  padding-block: var(--space-6);
+  padding-block: var(--space-5);
   background: var(--color-teal);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
@@ -505,11 +524,11 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 .cta-band .btn-primary:hover{ background: var(--color-mustard); color: var(--color-teal-deep); }
 
 /* ---------- Contact ---------- */
-.contact{ padding-block: var(--space-7); }
+.contact{ padding-block: 3.5rem; }
 .contact-grid{
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: var(--space-6);
+  gap: var(--space-5);
   align-items: start;
 }
 
@@ -582,8 +601,32 @@ svg{ width: 1.25em; height: 1.25em; flex-shrink: 0; }
 
 @media (max-width: 640px){
   .wrap{ padding-inline: var(--space-2); }
-  .hero{ padding-block: var(--space-5) var(--space-6); }
-  .steps{ grid-template-columns: 1fr; row-gap: var(--space-3); }
-  .footer-inner{ flex-direction: column; align-items: flex-start; }
+  .header-inner{ padding-block: .5rem; }
+  .ticker-track{ padding-block: .3rem; }
+  .hero{ padding-block: var(--space-3) var(--space-4); }
+  .hero-sub{ font-size: 1rem; margin-bottom: var(--space-2); }
+  .hero-actions{ margin-bottom: var(--space-2); }
+  .hero-proof{ margin-bottom: var(--space-2); }
+  .services, .process, .contact{ padding-block: var(--space-4); }
+  .cta-band{ padding-block: var(--space-4); }
+  .service-grid{ gap: var(--space-2); margin-top: var(--space-3); }
+  .service-card{ padding: var(--space-3); }
+  .service-icon{ margin-bottom: var(--space-2); }
+  .service-card p{ margin-bottom: var(--space-2); }
+  .process{ padding-block: var(--space-3); }
+  .process .eyebrow{ margin-bottom: .4rem; }
+  .process .section-title{ font-size: 1.5rem; margin-bottom: .35rem; }
+  .process .section-sub{ font-size: .9375rem; line-height: 1.4; margin-bottom: 0; }
+  .steps{ grid-template-columns: 1fr; row-gap: .75rem; margin-top: var(--space-2); }
+  .step{ display: grid; grid-template-columns: 36px 1fr; column-gap: .75rem; align-items: start; padding: .75rem .85rem; }
+  .step-num{ grid-row: 1 / span 2; width: 36px; height: 36px; font-size: .8rem; margin-bottom: 0; }
+  .step h3{ font-size: 1rem; margin: 0 0 .1em; }
+  .step p{ font-size: .875rem; line-height: 1.4; margin: 0; }
+  .contact-grid{ gap: var(--space-3); }
+  .contact-photo{ margin-bottom: var(--space-2); }
+  .contact-form-panel{ padding: var(--space-3); }
+  .form-panel-sub{ margin-bottom: var(--space-2); }
+  .site-footer{ padding-block: var(--space-3); }
+  .footer-inner{ flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .footer-meta{ margin-left: 0; }
 }
