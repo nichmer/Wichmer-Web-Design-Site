@@ -16,8 +16,7 @@ const CLUTCH = 'https://clutch.co/resources/state-of-small-business-websites-202
 
 export const impression = {
   eyebrow: 'The first impression',
-  headline: 'Your business has a problem',
-  headlineLight: 'you can’t afford to ignore in',
+  headline: 'Don’t get left behind in',
   year: { from: 1990, to: 2027 },
   body: 'A referral, Google listing, or Facebook post gets someone curious. What they find next can decide whether they contact you.',
   big: {
@@ -65,7 +64,7 @@ export const missed = {
   ],
   winLabel: 'Included when I build your website',
   win: 'A lead form that catches the jobs you’d have missed.',
-  notification: { label: 'Example inquiry', app: 'New form submission', message: 'Can I get a quote for next week?', when: 'now' },
+  notification: { label: 'Example inquiry', app: 'New form submission', message: 'John is inquiring about “a quote for next week”.', when: 'now' },
   stat: {
     value: 78,
     text: 'of consumers surveyed said they’ve **abandoned a business after a single unanswered call.**',
@@ -101,8 +100,8 @@ export const preview = {
     business: 'Business name',
     firstName: 'First name',
     email: 'Email',
-    phone: 'Phone number (optional)',
-    phoneHint: 'Only used to contact you about your preview.',
+    phone: 'Phone number (optional, but recommended)',
+    phoneHint: 'Recommended so I can reach you fast. Only used to contact you about your preview.',
     services: 'Services you offer',
     servicesHint: 'List the main types of work your company does.',
     about: 'Tell me about your business (optional)',

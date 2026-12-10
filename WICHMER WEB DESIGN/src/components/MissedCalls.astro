@@ -4,11 +4,11 @@ import gmail from '../assets/brand/gmail-m.png';
 const statParts = c.stat.text.split('**');
 ---
 <section id="missed-calls" class="on-dark-deep section">
-  <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-14">
+  <div class="wrap grid gap-10 md:gap-12">
     <div data-reveal>
       <p class="eyebrow text-lime">{c.eyebrow}</p>
       <h2 class="display h2 mt-4">{c.headline}</h2>
-      <p class="lede-dark mt-5 text-[1.125rem]">{c.body}</p>
+      <p class="lede-dark mt-5 max-w-3xl text-[1.125rem]">{c.body}</p>
       <ol class="pic-list mt-7 grid gap-3">
         {c.steps.map((st, i) => (
           <li class="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[.06] p-4">
@@ -91,7 +91,7 @@ const statParts = c.stat.text.split('**');
           </span>
           <div class="min-w-0">
             <div class="flex items-baseline justify-between gap-3"><p class="text-[.85rem] font-extrabold">{c.notification.app}</p><p class="text-[.8rem] text-mute">{c.notification.when}</p></div>
-            <p class="mt-0.5 text-[1.05rem] font-semibold leading-snug">“{c.notification.message}”</p>
+            <p class="mt-0.5 text-[1.05rem] font-semibold leading-snug">{c.notification.message}</p>
           </div>
         </div>
       </div>
