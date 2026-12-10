@@ -1,0 +1,17 @@
+---
+import { process as c } from '../data/content';
+---
+<section id="process" class="on-light section-tight">
+  <div class="wrap">
+    <h2 class="display h2 text-forest" data-reveal>{c.headline}</h2>
+    <ol class="process-list mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      {c.steps.map((st, i) => (
+        <li data-reveal class="process-step">
+          <span class="process-num" aria-hidden="true">{i + 1}</span>
+          <p class="process-title">{st}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="process-foot mt-5" data-reveal>{c.footnote}</p>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+/* Brand tokens: Wichmer Web Design. Pairs are checked by `npm run contrast`. */
+@theme {
+  --color-forest: #153b2d;        /* hero / dark sections */
+  --color-forest-deep: #0e2a20;   /* deepest panels, footer */
+  --color-forest-mid: #1f5240;    /* cards on forest */
+  --color-warm: #f6f1e7;          /* warm white page */
+  --color-warm-deep: #ece4d3;     /* tint band */
+  --color-ink: #17201b;           /* dark text */
+  --color-mute: #4a564f;          /* body text on warm: 6.8:1 */
+  --color-lime: #acf806;          /* sampled from the logo: button accent */
+  --color-lime-hover: #c4ff3a;
+  --color-sage: #b9d3c3;          /* soft tint on forest */
+  --color-on-forest: #f6f1e7;
+  --color-on-forest-mute: #b9ccc1;
+
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

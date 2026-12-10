@@ -1,0 +1,63 @@
+---
+// Decorative illustrations for the two pain points (the heading carries the meaning).
+interface Props { name: 'search' | 'outdated' }
+const { name } = Astro.props;
+---
+<div class="pain-tile" aria-hidden="true">
+  {name === 'search' ? (
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- phone -->
+      <rect x="26" y="6" width="62" height="108" rx="11" fill="#0e2a20" stroke="#b9ccc1" stroke-width="2"/>
+      <rect x="31" y="14" width="52" height="92" rx="7" fill="#f6f1e7"/>
+      <!-- search bar -->
+      <rect x="35" y="19" width="44" height="11" rx="5.5" fill="#ece4d3"/>
+      <circle cx="42" cy="24.5" r="2.8" stroke="#153b2d" stroke-width="1.6"/>
+      <path d="M44.2 26.7l2.4 2.4" stroke="#153b2d" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="50" y="23.5" width="22" height="2" rx="1" fill="#b9b3a3"/>
+      <!-- competitor results -->
+      <rect x="35" y="35" width="44" height="17" rx="3.5" fill="#153b2d"/>
+      <circle cx="43" cy="43.5" r="4" fill="#acf806"/>
+      <rect x="50" y="39.5" width="24" height="2.6" rx="1.3" fill="#f6f1e7"/>
+      <rect x="50" y="44.5" width="16" height="2.2" rx="1.1" fill="#b9ccc1"/>
+      <rect x="35" y="55" width="44" height="17" rx="3.5" fill="#1f5240"/>
+      <circle cx="43" cy="63.5" r="4" fill="#b9ccc1"/>
+      <rect x="50" y="59.5" width="24" height="2.6" rx="1.3" fill="#f6f1e7"/>
+      <rect x="50" y="64.5" width="16" height="2.2" rx="1.1" fill="#b9ccc1"/>
+      <!-- you: not found -->
+      <rect x="35.8" y="76" width="42.4" height="17" rx="3.5" stroke="#ff4d3d" stroke-width="1.8" stroke-dasharray="3.5 2.5"/>
+      <text x="57" y="88.6" text-anchor="middle" font-family="Inter Tight Variable, Inter Tight, system-ui, sans-serif" font-weight="800" font-size="12" fill="#ff4d3d">?</text>
+      <!-- clock: seconds -->
+      <circle cx="90" cy="90" r="19" fill="#acf806" stroke="#0e2a20" stroke-width="3"/>
+      <circle cx="90" cy="90" r="1.8" fill="#0e2a20"/>
+      <path d="M90 90V77.5M90 90l8 5" stroke="#0e2a20" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- old browser window -->
+      <rect x="8" y="14" width="82" height="72" rx="6" fill="#f6f1e7" stroke="#b9ccc1" stroke-width="2"/>
+      <path d="M8 20a6 6 0 0 1 6-6h70a6 6 0 0 1 6 6v7H8z" fill="#b9b3a3"/>
+      <circle cx="15" cy="20.5" r="2" fill="#f6f1e7"/><circle cx="22" cy="20.5" r="2" fill="#f6f1e7"/><circle cx="29" cy="20.5" r="2" fill="#f6f1e7"/>
+      <!-- broken image -->
+      <rect x="14" y="33" width="32" height="26" rx="2" fill="#ece4d3" stroke="#b9b3a3" stroke-width="1.5"/>
+      <path d="M20 53l8-9 5 5 4-4 5 8z" fill="#b9b3a3"/>
+      <path d="M12 56l36-30" stroke="#ff4d3d" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+      <!-- tiny text -->
+      <g fill="#b9b3a3">
+        <rect x="52" y="34" width="32" height="1.8" rx=".9"/><rect x="52" y="38.5" width="26" height="1.8" rx=".9"/>
+        <rect x="52" y="43" width="30" height="1.8" rx=".9"/><rect x="52" y="47.5" width="22" height="1.8" rx=".9"/>
+        <rect x="52" y="52" width="28" height="1.8" rx=".9"/><rect x="52" y="56.5" width="18" height="1.8" rx=".9"/>
+      </g>
+      <text x="14" y="76" font-family="Inter Tight Variable, Inter Tight, system-ui, sans-serif" font-weight="800" font-size="11" fill="#ff4d3d">404</text>
+      <!-- lost quote -->
+      <g transform="rotate(8 88 86)">
+        <rect x="64" y="52" width="42" height="54" rx="4" fill="#ffffff" stroke="#153b2d" stroke-width="2.5"/>
+        <rect x="70" y="60" width="18" height="3" rx="1.5" fill="#153b2d"/>
+        <rect x="70" y="67" width="28" height="2.2" rx="1.1" fill="#b9b3a3"/>
+        <rect x="70" y="72" width="24" height="2.2" rx="1.1" fill="#b9b3a3"/>
+        <text x="70" y="97" font-family="Inter Tight Variable, Inter Tight, system-ui, sans-serif" font-weight="800" font-size="16" fill="#153b2d">$</text>
+      </g>
+      <circle cx="104" cy="56" r="11" fill="#ff4d3d" stroke="#0e2a20" stroke-width="2.5"/>
+      <path d="M99.5 51.5l9 9M108.5 51.5l-9 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  )}
+</div>

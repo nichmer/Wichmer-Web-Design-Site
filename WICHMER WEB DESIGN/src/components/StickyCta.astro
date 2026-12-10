@@ -1,0 +1,7 @@
+---
+import Arrow from './Arrow.astro';
+import { hero } from '../data/content';
+---
+<div id="sticky-cta" class="sticky-cta" aria-hidden="true" inert>
+  <a href="#preview" class="btn btn-block w-full" data-cta>{hero.cta}<Arrow /></a>
+</div>

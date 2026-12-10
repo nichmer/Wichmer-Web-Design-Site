@@ -1,0 +1,131 @@
+// All page copy lives here.
+export const hero = {
+  eyebrow: 'Are you a small business owner?',
+  // Rendered as: lead + <mark>emphasis</mark> + tail, then the offer line.
+  lead: 'You’re missing clients because of your old website',
+  emphasis: 'or\u00A0not\u00A0having\u00A0one.',
+  offerLead: 'Let’s build you one',
+  offerEmphasis: 'for free.',
+  offerNote: 'this month only.',
+  cta: 'Get my free website preview',
+  assurance: 'A custom preview for your business. No payment. No obligation.',
+};
+
+const DREAMHOST = 'https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/';
+const CLUTCH = 'https://clutch.co/resources/state-of-small-business-websites-2025';
+
+export const impression = {
+  eyebrow: 'The first impression',
+  headline: 'Your business has a problem',
+  headlineLight: 'you can’t afford to ignore in',
+  year: { from: 1990, to: 2027 },
+  body: 'A referral, Google listing, or Facebook post gets someone curious. What they find next can decide whether they contact you.',
+  big: {
+    value: '39%',
+    text: 'of surveyed consumers said they’d **choose another business because it had a website and gave more credibility.**',
+    source: "DreamHost's 2026 Local Business Trust Index",
+    href: DREAMHOST,
+  },
+  stats: [
+    {
+      value: '72%',
+      text: 'of surveyed consumers under 25 said a website is **essential** for a local business to be **credible.**',
+      source: "DreamHost's 2026 Local Business Trust Index",
+      href: DREAMHOST,
+    },
+    {
+      value: '17%',
+      text: 'of U.S. small businesses surveyed by Clutch **didn’t have a website.**',
+      source: "Clutch's 2025 small business website survey",
+      href: CLUTCH,
+    },
+  ],
+  pains: [
+    {
+      title: 'If customers can’t find you online, they can find someone else in seconds.',
+      icon: 'search',
+      text: '',
+    },
+    {
+      title: 'An outdated website can cost you the job before you ever get a chance to quote it.',
+      icon: 'outdated',
+      text: '',
+    },
+  ],
+};
+
+export const missed = {
+  eyebrow: 'The good news',
+  headline: 'Every missed call can now become a lead.',
+  body: 'You can’t answer every call when you’re on a job. With a lead form built into your website, a missed call isn’t lost anymore. Customers send you what they need, and you reply when you’re free.',
+  steps: [
+    { title: 'They can’t reach you', text: 'You’re busy doing the work.', ringing: true },
+    { title: 'They tap your form', text: 'Name, number, what they need.', clicking: true },
+    { title: 'You get the lead', text: 'Straight to your phone.', inbox: true },
+  ],
+  winLabel: 'Included when I build your website',
+  win: 'A lead form that catches the jobs you’d have missed.',
+  notification: { label: 'Example inquiry', app: 'New form submission', message: 'Can I get a quote for next week?', when: 'now' },
+  stat: {
+    value: 78,
+    text: 'of consumers surveyed said they’ve **abandoned a business after a single unanswered call.**',
+    sourceLabel: 'CallRail’s 2025 survey of 1,000 U.S. consumers',
+    href: 'https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever',
+  },
+  calloutLabel: 'Illustrative example',
+  callout:
+    'Say you miss four inquiries a month and would normally win one in four at $600 per job. Catching them with a form is worth $600 in potential monthly revenue.',
+};
+
+export const offer = {
+  eyebrow: 'The monthly offer',
+  headline: 'You run the business. I’ll run the website.',
+  body: 'I’m Nick, a web designer in Fenton, Missouri. Building a website takes time, and keeping it current becomes another thing on your list. I’ll design it, build it, host it, and handle updates for you.',
+  badges: ['$0 upfront build fee', 'One monthly subscription'],
+  includedTitle: 'What’s included',
+  included: [
+    'Custom mobile-friendly design',
+    'Lead form',
+    'Hosting and maintenance',
+    'Ongoing updates',
+  ],
+  cta: 'Get my free website preview',
+};
+
+export const preview = {
+  eyebrow: 'Free preview',
+  headline: 'See what your website could look like,',
+  headlineHot: 'plus a better first impression!',
+  body: 'Tell me a little about your business, and I’ll put together a custom website preview. You can see the design before deciding if you want to move forward. It’s free and there’s no obligation.',
+  fields: {
+    business: 'Business name',
+    firstName: 'First name',
+    email: 'Email',
+    phone: 'Phone number (optional)',
+    phoneHint: 'Only used to contact you about your preview.',
+    services: 'Services you offer',
+    servicesHint: 'List the main types of work your company does.',
+    about: 'Tell me about your business (optional)',
+    aboutHint: 'What you do, who you serve, and what makes you different.',
+    link: 'Current website or social link (optional)',
+  },
+  submit: 'Get my free website preview',
+  fine: 'No payment. No obligation.',
+  consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts. Sharing your phone number is optional and isn’t required to get a preview.',
+};
+
+export const nudge = {
+  tag: 'Free this month only',
+  text: 'See why you’re behind other businesses',
+};
+
+export const process = {
+  headline: 'How it works',
+  steps: [
+    'Fill out the free preview form',
+    'I send you a preview',
+    'Make it yours? Let’s hop on a call',
+    'I send you the site. It’s all yours.',
+  ],
+  footnote: 'I’m your website guy for changes and maintenance, all for a low monthly subscription.',
+};

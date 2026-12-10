@@ -1,0 +1,40 @@
+---
+import { impression as c } from '../data/content';
+import PainIcon from './PainIcon.astro';
+const num = (v: string) => v.replace('%', '');
+// **bold** markers in the copy become <strong> emphasis.
+const parts = (t: string) => t.split('**');
+---
+<section id="first-impression" class="on-light section">
+  <div class="wrap">
+    <h2 class="display h2 max-w-3xl text-forest" data-reveal>{c.headline} <span class="h-light">{c.headlineLight}</span> <span class="year" data-count={c.year.to} data-from={c.year.from} aria-label={String(c.year.to)}>{c.year.to}</span>.</h2>
+    <div class="mt-8 grid gap-5 md:mt-10 md:grid-cols-[1.15fr_.85fr] md:gap-6">
+      <div class="on-dark rounded-3xl p-7 md:p-10" data-reveal>
+        <p class="display text-[clamp(6rem,4rem+14vw,10rem)] leading-[.85] text-lime" aria-label={`${num(c.big.value)} percent`}><span class="count" data-count={num(c.big.value)} aria-hidden="true">{num(c.big.value)}</span><span aria-hidden="true">%</span></p>
+        <p class="stat-text stat-dark mt-4 max-w-md text-[1.3rem]">{parts(c.big.text).map((t, i) => i % 2 ? <strong>{t}</strong> : t)}</p>
+        <p class="mt-5 text-[.9rem] text-on-forest-mute">Source: <a class="font-bold text-sage underline underline-offset-4 hover:text-lime" href={c.big.href} target="_blank" rel="noopener noreferrer">{c.big.source}</a></p>
+      </div>
+      <div class="grid gap-5">
+        {c.stats.map((s) => (
+          <div class="rounded-3xl border border-forest/15 bg-white p-6" data-reveal>
+            <p class="display text-[3.4rem] text-forest" aria-label={`${num(s.value)} percent`}><span class="count" data-count={num(s.value)} aria-hidden="true">{num(s.value)}</span><span aria-hidden="true">%</span></p>
+            <p class="stat-text stat-light mt-2 text-[1.15rem]">{parts(s.text).map((t, i) => i % 2 ? <strong>{t}</strong> : t)}</p>
+            <p class="mt-3 text-[.85rem] text-mute">Source: <a class="font-bold text-forest underline underline-offset-4" href={s.href} target="_blank" rel="noopener noreferrer">{s.source}</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-8 border-t border-forest/20 pt-8 md:grid-cols-2 md:gap-12">
+      {c.pains.map((p) => (
+        <li data-reveal class="grid grid-cols-[5.25rem_1fr] items-center gap-4 md:grid-cols-[8rem_1fr] md:gap-6">
+          <PainIcon name={p.icon} />
+          <div>
+            <h3 class="display text-[1.4rem] text-forest md:text-[1.9rem]">{p.title}</h3>
+            {p.text && <p class="stat-text stat-light mt-3 text-[1.2rem]">{parts(p.text).map((t, i) => i % 2 ? <strong>{t}</strong> : t)}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

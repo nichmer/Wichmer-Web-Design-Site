@@ -1,0 +1,14 @@
+---
+import Arrow from './Arrow.astro';
+import { nudge } from '../data/content';
+---
+<aside id="nudge" class="nudge" role="region" aria-label="Quick tip" hidden>
+  <a href="#first-impression" class="nudge-link" data-nudge-link>
+    <span class="nudge-dot" aria-hidden="true"></span>
+    <span class="nudge-body"><span class="nudge-tag">{nudge.tag}</span><span class="nudge-text">{nudge.text}</span></span>
+    <Arrow size={16} />
+  </a>
+  <button type="button" class="nudge-close" aria-label="Dismiss this message" data-nudge-close>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</aside>

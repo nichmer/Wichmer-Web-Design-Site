@@ -1,0 +1,120 @@
+---
+import { missed as c } from '../data/content';
+import gmail from '../assets/brand/gmail-m.png';
+const statParts = c.stat.text.split('**');
+---
+<section id="missed-calls" class="on-dark-deep section">
+  <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-14">
+    <div data-reveal>
+      <p class="eyebrow text-lime">{c.eyebrow}</p>
+      <h2 class="display h2 mt-4">{c.headline}</h2>
+      <p class="lede-dark mt-5 text-[1.125rem]">{c.body}</p>
+      <ol class="pic-list mt-7 grid gap-3">
+        {c.steps.map((st, i) => (
+          <li class="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[.06] p-4">
+            <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-lime font-display text-[1.1rem] font-extrabold text-ink" aria-hidden="true">{i + 1}</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-display text-[1.15rem] font-extrabold leading-tight">{st.title}</p>
+              <p class="text-[.95rem] text-on-forest-mute">{st.text}</p>
+            </div>
+            {st.ringing && (
+              <div class="ring-pic ml-auto flex-none" aria-hidden="true">
+                <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g class="ring-waves" stroke="#acf806" stroke-width="3.2" stroke-linecap="round">
+                    <path class="w1" d="M16 30c-4 6-4 14 0 20"/>
+                    <path class="w2" d="M8 24c-7 10-7 26 0 36"/>
+                    <path class="w1" d="M80 30c4 6 4 14 0 20"/>
+                    <path class="w2" d="M88 24c7 10 7 26 0 36"/>
+                  </g>
+                  <g class="ring-phone">
+                    <rect x="27" y="8" width="42" height="80" rx="9" fill="#0b1f18" stroke="#f6f1e7" stroke-width="3"/>
+                    <rect x="32" y="15" width="32" height="66" rx="5" fill="#153b2d"/>
+                    <circle cx="48" cy="33" r="7.5" fill="#1f5240" stroke="#b9ccc1" stroke-width="1.6"/>
+                    <path d="M34 53c1-6 5-9 14-9s13 3 14 9" fill="#1f5240" stroke="#b9ccc1" stroke-width="1.6"/>
+                    <rect x="38" y="57" width="20" height="3.4" rx="1.7" fill="#f6f1e7"/>
+                    <rect x="41" y="63" width="14" height="2.6" rx="1.3" fill="#b9ccc1"/>
+                    <circle cx="39" cy="74" r="5.2" fill="#ff4d3d"/>
+                    <path d="M36.6 71.6l4.8 4.8M41.4 71.6l-4.8 4.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="57" cy="74" r="5.2" fill="#acf806"/>
+                    <path d="M54.6 74.2l1.8 1.8 3.2-3.6" stroke="#0e2a20" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g class="ring-miss">
+                      <rect x="32" y="15" width="32" height="66" rx="5" fill="#ff4d3d"/>
+                      <path d="M55 38L41 52M41 41v11h11" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </g>
+                </svg>
+                <span class="ring-missed">Missed call</span>
+              </div>
+            )}
+            {st.clicking && (
+              <div class="click-pic ml-auto flex-none" aria-hidden="true">
+                <svg viewBox="0 0 130 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="click-ripple" cx="82" cy="38" r="7" stroke="#acf806" stroke-width="3"/>
+                  <g class="click-btn">
+                    <rect x="12" y="14" width="106" height="38" rx="10" fill="#acf806"/>
+                    <text x="65" y="39" text-anchor="middle" font-family="Inter Tight Variable, Inter Tight, system-ui, sans-serif" font-weight="800" font-size="19" fill="#0e2a20">Submit</text>
+                  </g>
+                  <g transform="translate(80 36)"><g class="click-cursor">
+                    <path d="M0 0v18l4.8-4.2 3.6 7.8 3.4-1.6-3.5-7.6H15z" fill="#fff" stroke="#0e2a20" stroke-width="1.6" stroke-linejoin="round"/>
+                  </g></g>
+                </svg>
+              </div>
+            )}
+            {st.inbox && (
+              <div class="inbox-pic ml-auto flex-none" aria-hidden="true">
+                <div class="note-slot">
+                  <div class="click-note">
+                    <img src={gmail.src} width={gmail.width} height={gmail.height} alt="" class="h-[1.15rem] w-auto flex-none" />
+                    <p class="text-[.8rem] font-extrabold leading-none text-ink">New lead</p>
+                    <span class="note-badge"></span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div class="mt-5 flex items-start gap-3 rounded-2xl bg-lime p-4 text-ink">
+        <svg class="mt-0.5 flex-none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <div>
+          <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em]">{c.winLabel}</p>
+          <p class="mt-0.5 font-display text-[1.2rem] font-extrabold leading-tight">{c.win}</p>
+        </div>
+      </div>
+    </div>
+    <div class="glass-stage" data-reveal>
+      <div class="glass p-5">
+        <p class="text-[.72rem] font-extrabold uppercase tracking-[.16em] text-lime">{c.notification.label}</p>
+        <div class="mt-3 flex items-start gap-3 rounded-2xl bg-white p-4 text-ink shadow-xl">
+          <span class="grid h-11 w-11 flex-none place-items-center rounded-xl bg-forest text-lime" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="flex items-baseline justify-between gap-3"><p class="text-[.85rem] font-extrabold">{c.notification.app}</p><p class="text-[.8rem] text-mute">{c.notification.when}</p></div>
+            <p class="mt-0.5 text-[1.05rem] font-semibold leading-snug">“{c.notification.message}”</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass mt-4 p-6">
+        <p class="font-display text-[4rem] font-extrabold leading-none text-lime"><span class="count" data-count={c.stat.value}>{c.stat.value}</span>%</p>
+        <p class="stat-text stat-dark mt-3 text-[1.2rem]">{statParts.map((t, i) => i % 2 ? <strong>{t}</strong> : t)}</p>
+        <p class="mt-4 text-[.85rem] text-on-forest-mute">Source: <a class="underline decoration-lime/60 underline-offset-4 hover:decoration-lime" href={c.stat.href} target="_blank" rel="noopener noreferrer">{c.stat.sourceLabel}</a></p>
+      </div>
+      <div class="glass mt-4 p-6">
+        <div class="money-swing" aria-hidden="true">
+          <div class="money-cell">
+            <span class="money-chip money-lose">−$600</span>
+            <span class="money-cap">Missed</span>
+          </div>
+          <svg class="money-arrow" width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h28m-7-7 7 7-7 7"/></svg>
+          <div class="money-cell">
+            <span class="money-chip money-win">+$600</span>
+            <span class="money-cap">With a form</span>
+          </div>
+        </div>
+        <p class="mt-4 text-[.72rem] font-extrabold uppercase tracking-[.16em] text-sage">{c.calloutLabel}</p>
+        <p class="mt-2 text-[1.15rem] font-semibold leading-snug">{c.callout}</p>
+      </div>
+    </div>
+  </div>
+</section>

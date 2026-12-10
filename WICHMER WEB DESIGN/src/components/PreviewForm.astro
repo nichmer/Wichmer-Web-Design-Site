@@ -1,0 +1,70 @@
+---
+import Arrow from './Arrow.astro';
+import { preview as c } from '../data/content';
+import { site } from '../config/site';
+const tally = site.form.tallyEmbedUrl;
+---
+<section id="preview" class="on-dark section">
+  <div class="wrap grid items-start gap-10 md:grid-cols-[.9fr_1.1fr] md:gap-14">
+    <div data-reveal>
+      <p class="eyebrow text-lime">{c.eyebrow}</p>
+      <h2 class="display h2 mt-4">{c.headline} <span class="biz-hot">{c.headlineHot}</span></h2>
+      <p class="lede-dark mt-5 text-[1.125rem]">{c.body}</p>
+    </div>
+    <div class="rounded-3xl bg-white p-6 text-ink shadow-2xl md:p-8" data-reveal>
+      {tally ? (
+        <>
+          <iframe data-tally-src={tally} loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Free website preview request"></iframe>
+          <script is:inline>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+        </>
+      ) : (
+        <form id="preview-form" novalidate data-connected="false">
+          <p class="mb-5 rounded-lg border-2 border-dashed border-[#b8860b] bg-[#fff8e1] px-4 py-3 text-[.9rem] font-semibold text-[#5c4300]" data-placeholder>
+            Preview form: not connected yet. Submitting this will not send anything.
+          </p>
+          <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="field">
+            <label for="f-business">{c.fields.business}</label>
+            <input id="f-business" name="business" type="text" autocomplete="organization" required aria-describedby="e-business" />
+            <p class="err" id="e-business" hidden></p>
+          </div>
+          <div class="field mt-4">
+            <label for="f-first">{c.fields.firstName}</label>
+            <input id="f-first" name="firstName" type="text" autocomplete="given-name" required aria-describedby="e-first" />
+            <p class="err" id="e-first" hidden></p>
+          </div>
+          <div class="field mt-4">
+            <label for="f-email">{c.fields.email}</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email" />
+            <p class="err" id="e-email" hidden></p>
+          </div>
+          <div class="field mt-4">
+            <label for="f-phone">{c.fields.phone}</label>
+            <p class="hint" id="h-phone">{c.fields.phoneHint}</p>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(314) 555-0123" aria-describedby="h-phone e-phone" />
+            <p class="err" id="e-phone" hidden></p>
+          </div>
+          <div class="field mt-4">
+            <label for="f-services">{c.fields.services}</label>
+            <p class="hint" id="h-services">{c.fields.servicesHint}</p>
+            <input id="f-services" name="services" type="text" placeholder="e.g. lawn care, landscaping" required aria-describedby="h-services e-services" />
+            <p class="err" id="e-services" hidden></p>
+          </div>
+          <div class="field mt-4">
+            <label for="f-about">{c.fields.about}</label>
+            <p class="hint" id="h-about">{c.fields.aboutHint}</p>
+            <textarea id="f-about" name="about" rows="5" aria-describedby="h-about"></textarea>
+          </div>
+          <div class="field mt-4">
+            <label for="f-link">{c.fields.link}</label>
+            <input id="f-link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" />
+          </div>
+          <button type="submit" class="btn btn-block mt-6 w-full">{c.submit}<Arrow /></button>
+          <p class="mt-3 text-center text-[.9rem] font-semibold text-mute">{c.fine}</p>
+          <p class="consent">{c.consent} <a href="/privacy/">Privacy Policy</a></p>
+          <p id="form-status" class="mt-4 rounded-lg px-4 py-3 text-[.95rem] font-semibold" role="status" aria-live="polite" hidden></p>
+        </form>
+      )}
+    </div>
+  </div>
+</section>

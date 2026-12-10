@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../assets/brand/wichmer-wordmark.webp';
+import { site } from '../config/site';
+const home = Astro.url.pathname === '/' ? '#top' : '/';
+---
+<header class="on-dark-deep sticky top-0 z-40 border-b border-white/10">
+  <div class="wrap flex h-16 items-center justify-between">
+    <a href={home} class="flex items-center gap-3" aria-label={`${site.name}, back to top`}>
+      <Image src={wordmark} alt={site.name} width={417} height={60} class="h-7 w-auto md:h-8" loading="eager" />
+    </a>
+  </div>
+</header>
