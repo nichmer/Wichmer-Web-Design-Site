@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { preview as c } from '../data/content';
+---
+<Base title="Request received | Wichmer Web Design" skipTo="#thanks" skipLabel="Skip to the confirmation">
+  <Header />
+  <main id="thanks" class="on-light section">
+    <div class="wrap max-w-3xl">
+      <p class="eyebrow text-forest">Free preview</p>
+      <h1 class="display h2 mt-4 text-forest">{c.success.title}</h1>
+      <p class="lede-light mt-5 text-[1.125rem]">{c.success.text}</p>
+      <p class="mt-8"><a class="btn" href="/">Back to the home page</a></p>
+    </div>
+  </main>
+  <Footer />
+</Base>

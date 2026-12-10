@@ -55,36 +55,53 @@ document.querySelectorAll<HTMLAnchorElement>('[data-cta]').forEach((a) =>
   }),
 );
 
-// Preview form: validates, but NEVER reports a successful send unless a real endpoint accepted it.
+// Preview form (Netlify Forms). Success is shown ONLY when Netlify itself accepted the submission.
 const formEl = document.getElementById('preview-form') as HTMLFormElement | null;
 if (formEl) {
   const status = document.getElementById('form-status')!;
-  const show = (msg: string, kind: 'info' | 'error') => {
-    status.hidden = false; status.textContent = msg;
+  const success = document.getElementById('form-success')!;
+  const submitBtn = formEl.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const label = formEl.querySelector<HTMLElement>('[data-submit-label]')!;
+  const idleLabel = label.textContent || '';
+  const show = (html: string, kind: 'info' | 'error') => {
+    status.hidden = false; status.innerHTML = html;
     status.className = 'mt-4 rounded-lg px-4 py-3 text-[.95rem] font-semibold ' + (kind === 'error' ? 'bg-[#fdecea] text-[#8a1c14]' : 'bg-[#fff8e1] text-[#5c4300]');
   };
   const setErr = (id: string, input: HTMLInputElement, msg: string) => {
     const p = document.getElementById(id)!; p.hidden = !msg; p.textContent = msg; input.setAttribute('aria-invalid', String(!!msg));
   };
-  formEl.addEventListener('submit', (ev) => {
+  formEl.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    const biz = formEl.elements.namedItem('business') as HTMLInputElement;
-    const email = formEl.elements.namedItem('email') as HTMLInputElement;
-    const hp = formEl.elements.namedItem('company') as HTMLInputElement;
+    const field = (n: string) => formEl.elements.namedItem(n) as HTMLInputElement;
+    const biz = field('business'), first = field('firstName'), email = field('email'), phone = field('phone'), services = field('services'), hp = field('bot-field');
     setErr('e-business', biz, biz.value.trim() ? '' : 'Please enter your business name.');
-    const first = formEl.elements.namedItem('firstName') as HTMLInputElement;
     setErr('e-first', first, first.value.trim() ? '' : 'Please enter your first name.');
     setErr('e-email', email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please enter a valid email address.');
-    const phone = formEl.elements.namedItem('phone') as HTMLInputElement;
-    const services = formEl.elements.namedItem('services') as HTMLInputElement;
-    const phoneDigits = phone.value.replace(/\D/g, '').length;
-    setErr('e-phone', phone, !phone.value.trim() || (phoneDigits >= 10 && phoneDigits <= 15) ? '' : 'Please enter a valid phone number, or leave it blank.');
+    const digits = phone.value.replace(/\D/g, '').length;
+    setErr('e-phone', phone, !phone.value.trim() || (digits >= 10 && digits <= 15) ? '' : 'Please enter a valid phone number, or leave it blank.');
     setErr('e-services', services, services.value.trim() ? '' : 'Please list the services you offer.');
     const bad = formEl.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]');
     if (bad) { bad.focus(); show('Please fix the highlighted fields.', 'error'); return; }
     if (hp.value) return; // bot
-    // No endpoint is connected, so nothing is sent and success is never shown.
-    show('This preview form is not connected yet, so nothing was sent. Your details were not saved.', 'info');
+    status.hidden = true;
+    submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); label.textContent = formEl.dataset.sending || 'Sending…';
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(formEl) as unknown as Record<string, string>).toString(),
+      });
+      // Success needs a 2xx that Netlify itself served (other servers may answer 200 to any POST).
+      const fromNetlify = res.headers.has('x-nf-request-id') || /netlify/i.test(res.headers.get('server') || '');
+      if (!res.ok || !fromNetlify) throw new Error('Not accepted by Netlify (status ' + res.status + ')');
+      formEl.hidden = true; success.hidden = false; success.focus();
+    } catch (err) {
+      console.error('[preview form]', err);
+      const mail = formEl.dataset.fallbackEmail;
+      show('Your request could not be sent. Nothing was submitted. Please try again in a moment' + (mail ? ', or email me at <a class="underline" href="mailto:' + mail + '">' + mail + '</a>.' : '.'), 'error');
+    } finally {
+      submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); label.textContent = idleLabel;
+    }
   });
 }
 

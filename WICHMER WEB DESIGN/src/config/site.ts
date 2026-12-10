@@ -9,12 +9,8 @@ export const site = {
   // Public contact email shown on the privacy policy. null = a clearly marked placeholder is shown instead.
   contactEmail: 'nicholaswichmer@gmail.com' as string | null,
 
-  // The free-preview form.
-  //  - tallyEmbedUrl: paste a Tally embed URL for a form with Business name, Email,
-  //    and an optional Website/social link. While null, the page shows a clearly
-  //    marked PREVIEW form that never reports a successful send.
-  //  - The existing "Free Quote" Tally form (eqO8EQ) asks for name/phone/project, which
-  //    is the wrong shape for this offer, so it is intentionally not reused.
+  // The free-preview form. By default it is a Netlify Form (submissions appear in the Netlify dashboard under
+  // Forms, and email notifications are set up there). Set tallyEmbedUrl to use a Tally embed instead.
   form: {
     tallyEmbedUrl: null as string | null,
     // e.g. 'https://tally.so/embed/XXXXXX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1'

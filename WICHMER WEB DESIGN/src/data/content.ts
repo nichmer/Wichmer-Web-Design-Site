@@ -110,6 +110,11 @@ export const preview = {
     link: 'Current website or social link (optional)',
   },
   submit: 'Get my free website preview',
+  sending: 'Sending…',
+  success: {
+    title: 'You’re in. Request received!',
+    text: 'Thanks for sending your details. I’ll start on your free website preview and be in touch soon.',
+  },
   fine: 'No payment. No obligation.',
   consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts. Sharing your phone number is optional and isn’t required to get a preview.',
 };
