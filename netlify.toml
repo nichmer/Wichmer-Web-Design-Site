@@ -1,0 +1,14 @@
+# Netlify build for the Wichmer Web Design landing page (Astro).
+# The site lives in a subfolder of this repo, so build from there.
+[build]
+  base = "WICHMER WEB DESIGN"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
