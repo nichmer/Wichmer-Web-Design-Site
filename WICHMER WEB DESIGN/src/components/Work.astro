@@ -1,0 +1,58 @@
+---
+import { work as c } from '../data/content';
+import Arrow from './Arrow.astro';
+---
+<section id="work" class="on-dark-deep work-scroll" data-laptop-scroll aria-labelledby="work-title">
+  <div class="work-pin">
+    <div class="wrap work-head">
+      <p class="eyebrow text-lime" data-reveal>{c.eyebrow}</p>
+      <h2 id="work-title" class="display h2 mt-3 text-warm" data-reveal>{c.headline}</h2>
+    </div>
+
+    <div class="laptop-stage" role="group" aria-label="Examples of websites I have built">
+      <div class="laptop-holder">
+      <div class="lap-shadow" aria-hidden="true"></div>
+      <div class="laptop">
+        <div class="lap-lid">
+          <div class="lap-edge lap-e-top"></div>
+          <div class="lap-edge lap-e-left"></div>
+          <div class="lap-edge lap-e-right"></div>
+          <div class="lap-front">
+            <span class="lap-cam" aria-hidden="true"></span>
+            <div class="lap-screen">
+              <div class="slides">
+                {c.projects.map((p, i) => (
+                  <div class={'slide' + (i === 0 ? ' on' : '')} aria-hidden={i === 0 ? 'false' : 'true'}>
+                    <video src={`/work/${p.file}.mp4`} poster={`/work/${p.file}.webp`} muted playsinline preload={i === 0 ? 'metadata' : 'none'} aria-label={`${p.name} website`} tabindex="-1" disablepictureinpicture></video>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div class="lap-back" aria-hidden="true"></div>
+        </div>
+        <div class="lap-base" aria-hidden="true">
+          <div class="lap-deck">
+            <span class="lap-notch"></span>
+            <span class="lap-keys"></span>
+            <span class="lap-pad"></span>
+          </div>
+          <span class="lap-lip"></span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="wrap work-meta">
+      <p class="work-name" data-work-name aria-live="polite">{c.projects[0].name}</p>
+      <p class="work-tag" data-work-tag>{c.projects[0].tag}</p>
+      <div class="work-dots" role="group" aria-label="Choose a site">
+        {c.projects.map((p, i) => (
+          <button type="button" class="work-dot" data-dot={i} data-name={p.name} data-tag={p.tag} aria-label={p.name} aria-current={i === 0 ? 'true' : 'false'}><span></span></button>
+        ))}
+      </div>
+      <p class="work-note">{c.note}</p>
+      <a href="#preview" class="btn work-btn" data-cta>{c.cta}<Arrow /></a>
+    </div>
+  </div>
+</section>

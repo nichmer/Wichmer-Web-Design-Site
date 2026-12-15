@@ -74,6 +74,21 @@ export const missed = {
     'Say you miss four inquiries a month and would normally win one in four at $600 per job. Catching them with a form is worth $600 in potential monthly revenue.',
 };
 
+export const work = {
+  eyebrow: 'My work',
+  headline: 'Here’s the kind of site I build.',
+  // Client names are changed on purpose. Each project is described by its trade only.
+  // The video and poster for each project live in /public/work.
+  projects: [
+    { name: 'Automotive Window Tinting', tag: 'Local service business', file: 'eclipse' },
+    { name: 'Home Remodeling Contractor', tag: 'Construction and repair', file: 'remodeler' },
+    { name: 'Business Consulting Firm', tag: 'Professional services', file: 'vanteq' },
+    { name: 'Home Heating & Air', tag: 'Repair and installation', file: 'hvachome' },
+  ],
+  note: 'Client names and logos are changed to protect their privacy.',
+  cta: 'Get my free website preview',
+};
+
 export const offer = {
   eyebrow: 'The monthly offer',
   headline: 'You run the business. I’ll run the website.',

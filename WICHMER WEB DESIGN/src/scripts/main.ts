@@ -155,3 +155,86 @@ document.querySelectorAll<HTMLButtonElement>('[data-embed]').forEach((btn) => {
     btn.replaceWith(frame);
   });
 });
+
+// Work section: the laptop spins into place and opens as you scroll, then plays a short video of each site (about 5 seconds each).
+const laptopSec = document.querySelector<HTMLElement>('[data-laptop-scroll]');
+if (laptopSec) {
+  const slides = [...laptopSec.querySelectorAll<HTMLElement>('.slide')];
+  const videos = slides.map((sl) => sl.querySelector<HTMLVideoElement>('video')!);
+  const dots = [...laptopSec.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+  const nameEl = laptopSec.querySelector<HTMLElement>('[data-work-name]');
+  const tagEl = laptopSec.querySelector<HTMLElement>('[data-work-tag]');
+  const n = slides.length;
+  const SHOW_MS = 5000, SPIN_END = 0.3;
+  const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const canPlay = !reduce && !saveData;
+  let cur = 0, timer: number | undefined, scrollIdx = -1, settled = false, visible = false;
+
+  const play = (v: HTMLVideoElement) => { if (!canPlay) return; v.currentTime = 0; v.play().catch(() => {}); };
+  const show = (i: number) => {
+    const prev = cur;
+    cur = ((i % n) + n) % n;
+    slides.forEach((sl, k) => {
+      sl.classList.toggle('on', k === cur);
+      sl.setAttribute('aria-hidden', String(k !== cur));
+      // The site that is leaving keeps playing until it has faded out, then stops.
+      if (k !== cur) { if (k === prev) setTimeout(() => { if (cur !== k) videos[k].pause(); }, 900); else videos[k].pause(); }
+    });
+    play(videos[cur]);
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === cur)));
+    const d = dots[cur];
+    if (d && nameEl && tagEl) { nameEl.textContent = d.dataset.name ?? ''; tagEl.textContent = d.dataset.tag ?? ''; }
+  };
+  const stop = () => { if (timer) { clearInterval(timer); timer = undefined; } };
+  const start = () => { stop(); if (canPlay && settled && visible) timer = window.setInterval(() => show(cur + 1), SHOW_MS); };
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); start(); }));
+
+  // Download the videos only when the section is close to the screen.
+  if (canPlay && 'IntersectionObserver' in window) {
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { videos.forEach((v) => { v.preload = 'auto'; v.load(); }); near.disconnect(); } }, { rootMargin: '120% 0px' });
+    near.observe(laptopSec);
+  }
+
+  const ease = (x: number) => x * x * (3 - 2 * x);
+  const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+  // Pinned scroll story needs a screen at least ~600px tall. Shorter screens get the plain open laptop.
+  const pinnedOk = () => !reduce && innerHeight >= 600;
+  let pinned = false;
+  const setVars = (t: number, o: number, on: number) => {
+    laptopSec.style.setProperty('--t', t.toFixed(4)); laptopSec.style.setProperty('--o', o.toFixed(4)); laptopSec.style.setProperty('--on', on.toFixed(4));
+  };
+  const update = () => {
+    const want = pinnedOk();
+    if (want !== pinned) {
+      pinned = want; laptopSec.classList.toggle('is-pinned', pinned); scrollIdx = -1;
+      if (!pinned) { laptopSec.style.removeProperty('--t'); laptopSec.style.removeProperty('--o'); laptopSec.style.removeProperty('--on'); }
+    }
+    const r = laptopSec.getBoundingClientRect();
+    const nowVisible = r.top < innerHeight && r.bottom > 0;
+    if (!pinned) {
+      // Plain layout: show the laptop open and just cycle through the sites while it is on screen.
+      if (!settled || nowVisible !== visible) { settled = true; visible = nowVisible; if (visible) { start(); if (videos[cur].paused) play(videos[cur]); } else { stop(); videos[cur].pause(); } }
+      return;
+    }
+    const total = Math.max(1, r.height - innerHeight);
+    const p = clamp01(-r.top / total);
+    const u = clamp01(p / SPIN_END);
+    const o = ease(clamp01((u - 0.3) / 0.62));     // lid opens after the spin is underway
+    setVars(1 - Math.pow(1 - u, 3), o, ease(clamp01((o - 0.55) / 0.45)));
+    const nowSettled = u >= 1;
+    if (nowSettled) {
+      const idx = Math.min(n - 1, Math.floor(((p - SPIN_END) / (1 - SPIN_END)) * n));
+      if (idx !== scrollIdx) { scrollIdx = idx; show(idx); start(); }
+    } else if (scrollIdx !== -1) { scrollIdx = -1; videos.forEach((v) => v.pause()); show(0); videos[0].pause(); }
+    if (nowSettled !== settled || nowVisible !== visible) {
+      settled = nowSettled; visible = nowVisible;
+      if (settled && visible) { start(); if (videos[cur].paused) play(videos[cur]); } else { stop(); if (!visible) videos[cur].pause(); }
+    }
+  };
+  let queued = false;
+  const onScroll = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; update(); }); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+}
