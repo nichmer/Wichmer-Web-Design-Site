@@ -428,3 +428,14 @@ h1, h2, h3, .ad-offer { text-transform: capitalize; text-shadow: 0 2px 2px rgba(
 @media (max-height: 640px), (min-width: 768px) and (max-height: 820px) { .work-note { display: none; } }
 @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 @media (max-height: 700px) { .laptop-stage { padding-block: 2.4rem 3.8rem; } }
+
+/* Hero: everything fades in one piece after another when the page opens. */
+@keyframes hero-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-centered .wrap > .mx-auto > * { animation: hero-in .9s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-centered .wrap > .mx-auto > :nth-child(1) { animation-delay: .05s; }
+  .hero-centered .wrap > .mx-auto > :nth-child(2) { animation-delay: .2s; }
+  .hero-centered .wrap > .mx-auto > :nth-child(3) { animation-delay: .4s; }
+  .hero-centered .wrap > .mx-auto > :nth-child(4) { animation-delay: .6s; }
+  .hero-centered .wrap > .mx-auto > :nth-child(5) { animation-delay: .8s; }
+}
