@@ -85,10 +85,14 @@ if (formEl) {
       const p = document.getElementById(id)!; p.hidden = ok; p.textContent = ok ? '' : msg;
       boxes.forEach((b) => b.setAttribute('aria-invalid', String(!ok)));
     };
-    group('hasWebsite', 'e-hasWebsite', formEl.dataset.chooseOne || 'Please choose one.');
-    group('timeline', 'e-timeline', formEl.dataset.chooseOne || 'Please choose one.');
+    const pick = (name: string, id: string) => {
+      const sel = formEl.elements.namedItem(name) as HTMLSelectElement;
+      setErr(id, sel as unknown as HTMLInputElement, sel.value ? '' : (formEl.dataset.chooseOne || 'Please choose one.'));
+    };
+    pick('hasWebsite', 'e-hasWebsite');
+    pick('timeline', 'e-timeline');
     group('owner', 'e-owner', formEl.dataset.confirmOwner || 'Please confirm this.');
-    const bad = formEl.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]');
+    const bad = formEl.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[aria-invalid="true"]');
     if (bad) { bad.focus(); show('Please fix the highlighted fields.', 'error'); return; }
     if (hp.value) return; // bot
     status.hidden = true;
@@ -199,7 +203,12 @@ if (laptopSec) {
   const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
   // Pinned scroll story needs a screen at least ~600px tall. Shorter screens get the plain open laptop.
-  const pinnedOk = () => !reduce && innerHeight >= 600;
+  // On phones the browser bar slides away while you scroll, which changes innerHeight and fires resize. Decide once per screen width,
+  // and measure the scroll distance from the pinned panel (a fixed 100svh) instead of innerHeight, so the laptop never jumps or shakes.
+  const pin = laptopSec.querySelector<HTMLElement>('.work-pin')!;
+  let lastW = innerWidth;
+  let tallEnough = innerHeight >= 600;
+  const pinnedOk = () => !reduce && tallEnough;
   let pinned = false;
   // Only touch the CSS variables when a value really changed, so scrolling through the sites does not re-style the laptop every frame.
   let lastVars = '';
@@ -222,7 +231,7 @@ if (laptopSec) {
       if (!settled || nowVisible !== visible) { settled = true; visible = nowVisible; if (visible) { start(); if (videos[cur].paused) play(videos[cur]); } else { stop(); videos[cur].pause(); } }
       return;
     }
-    const total = Math.max(1, r.height - innerHeight);
+    const total = Math.max(1, r.height - pin.offsetHeight);
     const p = clamp01(-r.top / total);
     const u = clamp01(p / SPIN_END);
     const o = ease(clamp01((u - 0.3) / 0.62));     // lid opens after the spin is underway
@@ -240,6 +249,9 @@ if (laptopSec) {
   let queued = false;
   const onScroll = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; update(); }); };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('resize', () => {
+    if (innerWidth !== lastW) { lastW = innerWidth; tallEnough = innerHeight >= 600; } // a real change (rotate, window resize); ignore the phone browser bar
+    onScroll();
+  });
   update();
 }

@@ -49,24 +49,22 @@ const tally = site.form.tallyEmbedUrl;
             <input id="f-services" name="services" type="text" placeholder="e.g. lawn care, landscaping" aria-describedby="h-services e-services" />
             <p class="err" id="e-services" hidden></p>
           </div>
-          <fieldset class="choice-group mt-4" aria-describedby="e-hasWebsite">
-            <legend>{c.fields.hasWebsite.label}</legend>
-            <div class="choice-list">
-              {c.fields.hasWebsite.options.map((o) => (
-                <label class="choice"><input type="radio" name="hasWebsite" value={o} required /><span>{o}</span></label>
-              ))}
-            </div>
+          <div class="field mt-4">
+            <label for="f-hasWebsite">{c.fields.hasWebsite.label}</label>
+            <select id="f-hasWebsite" name="hasWebsite" required aria-describedby="e-hasWebsite">
+              <option value="" selected disabled>{c.choosePlaceholder}</option>
+              {c.fields.hasWebsite.options.map((o) => <option value={o}>{o}</option>)}
+            </select>
             <p class="err" id="e-hasWebsite" hidden></p>
-          </fieldset>
-          <fieldset class="choice-group mt-4" aria-describedby="e-timeline">
-            <legend>{c.fields.timeline.label}</legend>
-            <div class="choice-list">
-              {c.fields.timeline.options.map((o) => (
-                <label class="choice"><input type="radio" name="timeline" value={o} required /><span>{o}</span></label>
-              ))}
-            </div>
+          </div>
+          <div class="field mt-4">
+            <label for="f-timeline">{c.fields.timeline.label}</label>
+            <select id="f-timeline" name="timeline" required aria-describedby="e-timeline">
+              <option value="" selected disabled>{c.choosePlaceholder}</option>
+              {c.fields.timeline.options.map((o) => <option value={o}>{o}</option>)}
+            </select>
             <p class="err" id="e-timeline" hidden></p>
-          </fieldset>
+          </div>
           <div class="field mt-4">
             <label for="f-link">{c.fields.link}</label>
             <input id="f-link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" />

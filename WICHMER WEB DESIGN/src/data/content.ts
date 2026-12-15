@@ -108,8 +108,8 @@ export const offer = {
 
 export const preview = {
   eyebrow: 'Free preview',
-  headline: 'Want to see',
-  headlineHot: 'what yours could look like?',
+  headline: 'Want to see what',
+  headlineHot: 'yours could look like?',
   body: 'Tell me a little about your business, and I’ll put together a custom website preview. You can see the design before deciding if you want to move forward. It’s free and there’s no obligation.',
   fields: {
     business: 'Business name',
@@ -126,6 +126,7 @@ export const preview = {
   },
   priceLine: 'After your free preview: $0 upfront build fee, then $49.99 a month. Cancel anytime.',
   chooseOne: 'Please choose one.',
+  choosePlaceholder: 'Choose one',
   confirmOwner: 'Please confirm this so I know you can make the decision.',
   submit: 'Get my free website preview',
   sending: 'Sending…',
