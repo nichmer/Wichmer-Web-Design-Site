@@ -202,13 +202,17 @@ if (laptopSec) {
   const ease = (x: number) => x * x * (3 - 2 * x);
   const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
-  // Pinned scroll story needs a screen at least ~600px tall. Shorter screens get the plain open laptop.
+  // Two ways to show the laptop:
+  //  - Mouse or trackpad (desktop/laptop) on a tall enough screen: the pinned scroll story, scroll drives the spin and the lid.
+  //  - Touch screens (phones, tablets) and short screens: no scroll-driven motion at all. The laptop plays a short intro by itself
+  //    once it comes into view, then cycles through the sites on its own. Scrolling stays completely normal.
   // On phones the browser bar slides away while you scroll, which changes innerHeight and fires resize. Decide once per screen width,
   // and measure the scroll distance from the pinned panel (a fixed 100svh) instead of innerHeight, so the laptop never jumps or shakes.
   const pin = laptopSec.querySelector<HTMLElement>('.work-pin')!;
   let lastW = innerWidth;
   let tallEnough = innerHeight >= 600;
-  const pinnedOk = () => !reduce && tallEnough;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const pinnedOk = () => !reduce && tallEnough && finePointer;
   let pinned = false;
   // Only touch the CSS variables when a value really changed, so scrolling through the sites does not re-style the laptop every frame.
   let lastVars = '';
@@ -217,6 +221,22 @@ if (laptopSec) {
     if (key === lastVars) return;
     lastVars = key;
     laptopSec.style.setProperty('--t', t.toFixed(4)); laptopSec.style.setProperty('--o', o.toFixed(4)); laptopSec.style.setProperty('--on', on.toFixed(4));
+  };
+  // The self-playing intro for touch screens: spin in closed, open the lid, light the screen (about 2.6 seconds).
+  const stageEl = laptopSec.querySelector<HTMLElement>('.laptop-stage')!;
+  let intro: 'idle' | 'running' | 'done' = 'done';
+  const INTRO_MS = 2600;
+  const runIntro = () => {
+    intro = 'running';
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = clamp01((now - t0) / INTRO_MS);
+      const o = ease(clamp01((k - 0.25) / 0.6));
+      setVars(1 - Math.pow(1 - clamp01(k / 0.5), 3), o, ease(clamp01((o - 0.55) / 0.45)));
+      if (k < 1) { requestAnimationFrame(step); return; }
+      setVars(1, 1, 1); intro = 'done'; update();
+    };
+    requestAnimationFrame(step);
   };
   const update = () => {
     const want = pinnedOk();
@@ -227,7 +247,13 @@ if (laptopSec) {
     const r = laptopSec.getBoundingClientRect();
     const nowVisible = r.top < innerHeight && r.bottom > 0;
     if (!pinned) {
-      // Plain layout: show the laptop open and just cycle through the sites while it is on screen.
+      if (intro === 'idle') {
+        const sr = stageEl.getBoundingClientRect();
+        if (sr.top < innerHeight * 0.72 && sr.bottom > innerHeight * 0.28) runIntro();
+        return;
+      }
+      if (intro === 'running') return;
+      // After the intro: cycle through the sites while the section is on screen.
       if (!settled || nowVisible !== visible) { settled = true; visible = nowVisible; if (visible) { start(); if (videos[cur].paused) play(videos[cur]); } else { stop(); videos[cur].pause(); } }
       return;
     }
@@ -253,5 +279,6 @@ if (laptopSec) {
     if (innerWidth !== lastW) { lastW = innerWidth; tallEnough = innerHeight >= 600; } // a real change (rotate, window resize); ignore the phone browser bar
     onScroll();
   });
+  if (!pinnedOk() && !reduce) { intro = 'idle'; setVars(0, 0, 0); } // touch screens: start closed, play the intro when it scrolls into view
   update();
 }
