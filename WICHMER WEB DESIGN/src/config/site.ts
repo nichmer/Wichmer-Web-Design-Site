@@ -12,6 +12,9 @@ export const site = {
   // Public contact email shown on the privacy policy. null = a clearly marked placeholder is shown instead.
   contactEmail: 'nicholaswichmer@gmail.com' as string | null,
 
+  // Public scheduling page for the optional "book a call" card shown after the free-preview form is sent. null hides the card.
+  bookingUrl: 'https://calendly.com/nicholaswichmer' as string | null,
+
   // The free-preview form. By default it is a Netlify Form (submissions appear in the Netlify dashboard under
   // Forms, and email notifications are set up there). Set tallyEmbedUrl to use a Tally embed instead.
   form: {

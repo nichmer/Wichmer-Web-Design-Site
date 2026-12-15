@@ -9,6 +9,7 @@
   --color-mute: #4a564f;          /* body text on warm: 6.8:1 */
   --color-lime: #acf806;          /* sampled from the logo: button accent */
   --color-lime-hover: #c4ff3a;
+  --color-black: #0b0e0c;         /* true black accent: pills, chips, step badges */
   --color-sage: #b9d3c3;          /* soft tint on forest */
   --color-on-forest: #f6f1e7;
   --color-on-forest-mute: #b9ccc1;

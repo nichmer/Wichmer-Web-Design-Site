@@ -11,7 +11,7 @@ const statParts = c.stat.text.split('**');
       <ol class="pic-list mt-7 grid gap-3">
         {c.steps.map((st, i) => (
           <li class="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[.06] p-4">
-            <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-lime font-display text-[1.1rem] font-extrabold text-ink" aria-hidden="true">{i + 1}</span>
+            <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-black font-display text-[1.1rem] font-extrabold text-lime shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)]" aria-hidden="true">{i + 1}</span>
             <div class="min-w-0 flex-1">
               <p class="font-display text-[1.15rem] font-extrabold leading-tight">{st.title}</p>
               <p class="text-[.95rem] text-on-forest-mute">{st.text}</p>

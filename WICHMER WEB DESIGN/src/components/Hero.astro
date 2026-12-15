@@ -6,9 +6,9 @@ import { hero } from '../data/content';
   <div class="pointer-events-none absolute inset-0" aria-hidden="true" style="background: radial-gradient(70% 45% at 90% 0%, rgba(172,248,6,.16), transparent 70%), radial-gradient(60% 40% at 0% 100%, rgba(185,211,195,.12), transparent 70%);"></div>
   <div class="wrap relative">
     <div class="mx-auto text-center">
-      <p class="inline-block rounded-full bg-lime px-3.5 py-1.5 text-[.72rem] font-extrabold uppercase tracking-[.14em] text-ink">{hero.eyebrow}</p>
+      <p class="inline-block rounded-full bg-black px-3.5 py-1.5 text-[.72rem] font-extrabold uppercase tracking-[.14em] text-warm shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)]">{hero.eyebrow}</p>
       <h1 class="ad-head mt-5">{hero.lead} <span class="ad-hit">{hero.emphasis}</span></h1>
-      <p class="ad-offer mt-6">{hero.offerLead} <span class="text-lime">{hero.offerEmphasis}</span> <span class="ad-note">{hero.offerNote}</span></p>
+      <p class="ad-offer mt-6">{hero.offerLead} <span class="free-chip">{hero.offerEmphasis}</span> <span class="ad-note">{hero.offerNote}</span></p>
       <div class="hero-video mt-7" data-hero-video>
         {hero.video.file ? (
           <video controls playsinline preload="metadata" poster={hero.video.poster ?? undefined} src={hero.video.file} aria-label={hero.video.label}></video>

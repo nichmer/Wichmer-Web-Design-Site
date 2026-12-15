@@ -201,14 +201,19 @@ if (laptopSec) {
   // Pinned scroll story needs a screen at least ~600px tall. Shorter screens get the plain open laptop.
   const pinnedOk = () => !reduce && innerHeight >= 600;
   let pinned = false;
+  // Only touch the CSS variables when a value really changed, so scrolling through the sites does not re-style the laptop every frame.
+  let lastVars = '';
   const setVars = (t: number, o: number, on: number) => {
+    const key = t.toFixed(3) + '|' + o.toFixed(3) + '|' + on.toFixed(3);
+    if (key === lastVars) return;
+    lastVars = key;
     laptopSec.style.setProperty('--t', t.toFixed(4)); laptopSec.style.setProperty('--o', o.toFixed(4)); laptopSec.style.setProperty('--on', on.toFixed(4));
   };
   const update = () => {
     const want = pinnedOk();
     if (want !== pinned) {
       pinned = want; laptopSec.classList.toggle('is-pinned', pinned); scrollIdx = -1;
-      if (!pinned) { laptopSec.style.removeProperty('--t'); laptopSec.style.removeProperty('--o'); laptopSec.style.removeProperty('--on'); }
+      if (!pinned) { lastVars = ''; laptopSec.style.removeProperty('--t'); laptopSec.style.removeProperty('--o'); laptopSec.style.removeProperty('--on'); }
     }
     const r = laptopSec.getBoundingClientRect();
     const nowVisible = r.top < innerHeight && r.bottom > 0;

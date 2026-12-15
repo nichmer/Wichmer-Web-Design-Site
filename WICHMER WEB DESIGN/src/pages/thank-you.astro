@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Arrow from '../components/Arrow.astro';
 import { preview as c } from '../data/content';
+import { site } from '../config/site';
 ---
 <Base title="Request received | Wichmer Web Design" skipTo="#thanks" skipLabel="Skip to the confirmation">
   <Header />
@@ -11,6 +13,13 @@ import { preview as c } from '../data/content';
       <p class="eyebrow text-forest">Free preview</p>
       <h1 class="display h2 mt-4 text-forest">{c.success.title}</h1>
       <p class="lede-light mt-5 text-[1.125rem]">{c.success.text}</p>
+      {site.bookingUrl && (
+        <div class="mt-8 max-w-xl rounded-2xl bg-[#e8f6d4] p-6 text-ink">
+          <p class="font-display text-[1.4rem] font-extrabold leading-tight text-forest">{c.booking.title}</p>
+          <p class="mt-2 text-[1.05rem]">{c.booking.text}</p>
+          <a class="btn mt-4" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">{c.booking.cta}<Arrow /></a>
+        </div>
+      )}
       <p class="mt-8"><a class="btn" href="/">Back to the home page</a></p>
     </div>
   </main>

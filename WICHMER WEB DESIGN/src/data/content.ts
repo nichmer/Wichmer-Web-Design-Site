@@ -133,6 +133,12 @@ export const preview = {
     title: 'You’re in. Request received!',
     text: 'Thanks for sending your details. I’ll start on your free website preview and be in touch soon.',
   },
+  booking: {
+    title: 'Want to speed things up?',
+    text: 'Pick a time for a quick call and I can start on your preview with your goals in hand. This is optional.',
+    cta: 'Book a call',
+    skip: 'Not ready? No problem. I’ll send your preview either way.',
+  },
   fine: 'No payment. No obligation.',
   consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts.',
 };

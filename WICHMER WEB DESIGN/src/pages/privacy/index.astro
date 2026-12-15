@@ -38,6 +38,7 @@ const updated = 'December 15, 2026';
       <h2>Who else sees it</h2>
       <p>I don’t sell or rent your information. It may be handled by the service providers I use to run this site, such as my website host and form handler (Netlify), which receives your submission, and my email provider. They process it only to provide their service to me. I may also disclose information if the law requires it.</p>
       <p>If you arrive from a Facebook or Instagram ad, Meta collects its own data about that visit under Meta’s own privacy policy. That’s separate from this site.</p>
+      {site.bookingUrl && <p>If you choose to book a call, you’ll go to a scheduling page run by Calendly. Whatever you enter there, such as your name, email and the time you pick, is handled by Calendly under its own privacy policy.</p>}
       {site.metaPixelId && <p>This site uses the Meta Pixel, which sends Meta information about your visit (such as the pages you view) and whether you submit the free-preview form. I use that only to measure and improve my ads. It is not used to sell your information.</p>}
 
       <h2>Texts and calls</h2>
