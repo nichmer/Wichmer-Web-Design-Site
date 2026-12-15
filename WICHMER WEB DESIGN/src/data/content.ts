@@ -2,22 +2,26 @@
 export const hero = {
   eyebrow: 'Are you a small business owner?',
   // Rendered as: lead + <mark>emphasis</mark> + tail, then the offer line.
-  lead: 'You’re missing clients because of your old website',
-  emphasis: 'or\u00A0not\u00A0having\u00A0one.',
-  offerLead: 'Let’s build you one',
-  offerEmphasis: 'for free.',
-  offerNote: 'this month only.',
+  lead: 'Your next customer is searching right now.',
+  emphasis: 'Can\u00A0they\u00A0find\u00A0you?',
+  offerLead: 'Let’s build you a website preview',
+  offerEmphasis: 'for\u00A0free.',
+  offerNote: 'No more missed leads.',
+  // Intro video. Fill in ONE of these to go live; with both null a "coming soon" placeholder shows.
+  //   embedUrl: a YouTube/Vimeo/Loom EMBED link, e.g. 'https://www.youtube.com/embed/VIDEO_ID' (loads only when tapped)
+  //   file: a video file in /public, e.g. '/intro.mp4'   poster: a thumbnail image in /public, e.g. '/intro-poster.jpg'
+  video: { label: 'Watch: 60 seconds with Nick', embedUrl: null as string | null, file: null as string | null, poster: null as string | null },
+  limited: { text: 'Get my free preview for a limited time', ends: 'Ends Sunday at midnight (Central)' },
   cta: 'Get my free website preview',
+  flow: 'Fill out the form, get a text of your new site.',
   assurance: 'A custom preview for your business. No payment. No obligation.',
 };
 
 const DREAMHOST = 'https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/';
-const CLUTCH = 'https://clutch.co/resources/state-of-small-business-websites-2025';
 
 export const impression = {
   eyebrow: 'The first impression',
-  headline: 'Don’t get left behind in',
-  year: { from: 1990, to: 2027 },
+  headline: 'Trust starts with a website.',
   body: 'A referral, Google listing, or Facebook post gets someone curious. What they find next can decide whether they contact you.',
   big: {
     value: '39%',
@@ -31,12 +35,6 @@ export const impression = {
       text: 'of surveyed consumers under 25 said a website is **essential** for a local business to be **credible.**',
       source: "DreamHost's 2026 Local Business Trust Index",
       href: DREAMHOST,
-    },
-    {
-      value: '17%',
-      text: 'of U.S. small businesses surveyed by Clutch **didn’t have a website.**',
-      source: "Clutch's 2025 small business website survey",
-      href: CLUTCH,
     },
   ],
   pains: [
@@ -80,7 +78,8 @@ export const offer = {
   eyebrow: 'The monthly offer',
   headline: 'You run the business. I’ll run the website.',
   body: 'I’m Nick, a web designer in Fenton, Missouri. Building a website takes time, and keeping it current becomes another thing on your list. I’ll design it, build it, host it, and handle updates for you.',
-  badges: ['$0 upfront build fee', 'One monthly subscription'],
+  compare: { lead: 'Many designers charge', was: '$299', now: '$0', tail: 'for a website preview' },
+  badges: ['$0 upfront build fee', '$49.99 a month'],
   includedTitle: 'What’s included',
   included: [
     'Custom mobile-friendly design',
@@ -93,8 +92,8 @@ export const offer = {
 
 export const preview = {
   eyebrow: 'Free preview',
-  headline: 'See what your website could look like,',
-  headlineHot: 'plus a better first impression!',
+  headline: 'Want to see',
+  headlineHot: 'what yours could look like?',
   body: 'Tell me a little about your business, and I’ll put together a custom website preview. You can see the design before deciding if you want to move forward. It’s free and there’s no obligation.',
   fields: {
     business: 'Business name',
@@ -116,11 +115,6 @@ export const preview = {
   },
   fine: 'No payment. No obligation.',
   consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts. Sharing your phone number is optional and isn’t required to get a preview.',
-};
-
-export const nudge = {
-  tag: 'Free this month only',
-  text: 'See why you’re behind other businesses',
 };
 
 export const process = {

@@ -2,18 +2,50 @@
 import Arrow from './Arrow.astro';
 import { hero } from '../data/content';
 ---
-<section id="top" class="on-dark relative overflow-hidden pt-8 pb-14 md:pt-16 md:pb-24">
+<section id="top" class="hero-centered on-dark relative overflow-hidden pt-8 pb-14 md:pt-20 md:pb-28">
   <div class="pointer-events-none absolute inset-0" aria-hidden="true" style="background: radial-gradient(70% 45% at 90% 0%, rgba(172,248,6,.16), transparent 70%), radial-gradient(60% 40% at 0% 100%, rgba(185,211,195,.12), transparent 70%);"></div>
   <div class="wrap relative">
-    <div class="max-w-3xl">
+    <div class="mx-auto text-center">
       <p class="inline-block rounded-full bg-lime px-3.5 py-1.5 text-[.72rem] font-extrabold uppercase tracking-[.14em] text-ink">{hero.eyebrow}</p>
       <h1 class="ad-head mt-5">{hero.lead} <span class="ad-hit">{hero.emphasis}</span></h1>
       <p class="ad-offer mt-6">{hero.offerLead} <span class="text-lime">{hero.offerEmphasis}</span> <span class="ad-note">{hero.offerNote}</span></p>
-      <div class="mt-8">
+      <div class="hero-video mt-7" data-hero-video>
+        {hero.video.file ? (
+          <video controls playsinline preload="metadata" poster={hero.video.poster ?? undefined} src={hero.video.file} aria-label={hero.video.label}></video>
+        ) : hero.video.embedUrl ? (
+          <button type="button" class="hero-video-start" data-embed={hero.video.embedUrl} aria-label={hero.video.label}>
+            {hero.video.poster && <img src={hero.video.poster} alt="" loading="lazy" />}
+            <span class="hero-video-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="hero-video-label">{hero.video.label}</span>
+          </button>
+        ) : (
+          <div class="hero-video-empty" role="img" aria-label="Video coming soon">
+            <span class="hero-video-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="hero-video-label">{hero.video.label}</span>
+            <span class="hero-video-soon">Video coming soon</span>
+          </div>
+        )}
+      </div>
+      <div class="hero-actions mt-7">
+      <div class="countdown" data-countdown>
+        <div class="countdown-copy">
+          <p class="countdown-title">{hero.limited.text}</p>
+          <p class="countdown-ends">{hero.limited.ends}</p>
+        </div>
+        <div class="countdown-clock" aria-hidden="true">
+          <div><b data-cd="d">--</b><span>Days</span></div>
+          <div><b data-cd="h">--</b><span>Hrs</span></div>
+          <div><b data-cd="m">--</b><span>Min</span></div>
+          <div><b data-cd="s">--</b><span>Sec</span></div>
+        </div>
+      </div>
+      <div class="hero-cta-block">
         <a href="#preview" id="hero-cta" class="btn btn-block" data-cta>
           {hero.cta}<Arrow />
         </a>
-        <p class="mt-3 text-[.95rem] font-semibold text-sage">{hero.assurance}</p>
+        <p class="hero-flow mt-4">{hero.flow}</p>
+        <p class="mt-2 text-[.95rem] font-semibold text-sage">{hero.assurance}</p>
+      </div>
       </div>
     </div>
   </div>

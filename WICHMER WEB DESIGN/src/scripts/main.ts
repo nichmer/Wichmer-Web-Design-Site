@@ -105,17 +105,44 @@ if (formEl) {
   });
 }
 
-// Corner pop-up: appears quickly, stays dismissed until the page is reloaded.
-const nudge = document.getElementById('nudge');
-if (nudge) {
-  const dismissed = false;
-  const dismiss = () => {
-    nudge.classList.remove('is-on');
-    setTimeout(() => { nudge.hidden = true; }, 450);
+// Weekly countdown: ends Sunday at midnight (11:59:59 PM) Central Time, then starts over Monday for the next week.
+const countdown = document.querySelector<HTMLElement>('[data-countdown]');
+if (countdown) {
+  const cell = (k: string) => countdown.querySelector<HTMLElement>('[data-cd="' + k + '"]')!;
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+  const dayIndex: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const secondsLeft = () => {
+    const p: Record<string, string> = {};
+    fmt.formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; });
+    const intoDay = (+p.hour) * 3600 + (+p.minute) * 60 + (+p.second);
+    // Seconds until Monday 00:00 Central, which is the end of Sunday. Past that point, count the next week.
+    let left = ((1 - dayIndex[p.weekday] + 7) % 7) * 86400 - intoDay;
+    if (left <= 0) left += 7 * 86400;
+    return left;
   };
-  if (!dismissed) {
-    setTimeout(() => { nudge.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => nudge.classList.add('is-on'))); }, 1200);
-  }
-  nudge.querySelector('[data-nudge-close]')?.addEventListener('click', dismiss);
-  nudge.querySelector('[data-nudge-link]')?.addEventListener('click', dismiss);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const tick = () => {
+    const t = secondsLeft();
+    cell('d').textContent = pad(Math.floor(t / 86400));
+    cell('h').textContent = pad(Math.floor((t % 86400) / 3600));
+    cell('m').textContent = pad(Math.floor((t % 3600) / 60));
+    cell('s').textContent = pad(t % 60);
+  };
+  tick();
+  setInterval(tick, 1000);
 }
+
+// Intro video: an embed only loads (and plays) after the visitor taps it.
+document.querySelectorAll<HTMLButtonElement>('[data-embed]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const url = new URL(btn.dataset.embed!, location.href);
+    url.searchParams.set('autoplay', '1');
+    const frame = document.createElement('iframe');
+    frame.src = url.toString();
+    frame.title = btn.getAttribute('aria-label') || 'Intro video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.className = 'hero-video-frame';
+    btn.replaceWith(frame);
+  });
+});

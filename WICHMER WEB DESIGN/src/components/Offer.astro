@@ -15,9 +15,18 @@ import { offer as c } from '../data/content';
       </div>
     </div>
     <div class="on-dark rounded-3xl p-7 md:p-9" data-reveal>
-      <ul class="grid gap-3">
+      <div class="price-compare">
+        <p class="text-[.8rem] font-extrabold uppercase tracking-[.14em] text-sage">{c.compare.lead}</p>
+        <p class="display mt-2 flex flex-wrap items-baseline gap-x-5 text-[clamp(3rem,1.8rem+6vw,4.8rem)] leading-none">
+          <del class="scratch" aria-hidden="true">{c.compare.was}</del>
+          <span class="text-lime" aria-hidden="true">{c.compare.now}</span>
+          <span class="sr-only">Many designers charge {c.compare.was} for a website preview. With me it is {c.compare.now}.</span>
+        </p>
+        <p class="mt-2 text-[1.15rem] font-bold text-on-forest-mute">{c.compare.tail}</p>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-3">
         {c.badges.map((b, i) => (
-          <li class={i === 0 ? 'display text-[clamp(2.6rem,1.6rem+4.6vw,3.8rem)] text-lime' : 'inline-block self-start rounded-full bg-lime px-4 py-2 text-[1rem] font-extrabold uppercase tracking-[.08em] text-ink'}>{b}</li>
+          <li class={'inline-block rounded-full px-4 py-2 text-[1rem] font-extrabold uppercase tracking-[.08em] ' + (i === 1 ? 'pill-navy' : 'bg-lime text-ink')}>{b}</li>
         ))}
       </ul>
       <p class="mt-7 text-[.75rem] font-extrabold uppercase tracking-[.16em] text-sage">{c.includedTitle}</p>

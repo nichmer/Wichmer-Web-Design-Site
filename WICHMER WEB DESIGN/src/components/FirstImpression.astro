@@ -7,7 +7,7 @@ const parts = (t: string) => t.split('**');
 ---
 <section id="first-impression" class="on-light section">
   <div class="wrap">
-    <h2 class="display h2 text-forest" data-reveal>{c.headline} <span class="year" data-count={c.year.to} data-from={c.year.from} aria-label={String(c.year.to)}>{c.year.to}</span>.</h2>
+    <h2 class="display h2 text-forest" data-reveal>{c.headline}</h2>
     <div class="mt-8 grid gap-5 md:mt-10">
       <div class="on-dark rounded-3xl p-7 md:p-10" data-reveal>
         <p class="display text-[clamp(6rem,4rem+14vw,10rem)] leading-[.85] text-lime" aria-label={`${num(c.big.value)} percent`}><span class="count" data-count={num(c.big.value)} aria-hidden="true">{num(c.big.value)}</span><span aria-hidden="true">%</span></p>
