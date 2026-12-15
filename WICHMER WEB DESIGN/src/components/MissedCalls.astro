@@ -1,6 +1,5 @@
 ---
 import { missed as c } from '../data/content';
-import gmail from '../assets/brand/gmail-m.png';
 const statParts = c.stat.text.split('**');
 ---
 <section id="missed-calls" class="on-dark-deep section">
@@ -64,7 +63,7 @@ const statParts = c.stat.text.split('**');
               <div class="inbox-pic ml-auto flex-none" aria-hidden="true">
                 <div class="note-slot">
                   <div class="click-note">
-                    <img src={gmail.src} width={gmail.width} height={gmail.height} alt="" class="h-[1.15rem] w-auto flex-none" />
+                    <svg class="flex-none" width="22" height="17" viewBox="0 0 24 18" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="3.5" fill="#153b2d"/><path d="M3 4.5l9 7 9-7" stroke="#acf806" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <p class="text-[.8rem] font-extrabold leading-none text-ink">New lead</p>
                     <span class="note-badge"></span>
                   </div>

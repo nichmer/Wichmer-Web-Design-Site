@@ -11,7 +11,7 @@ export const hero = {
   //   embedUrl: a YouTube/Vimeo/Loom EMBED link, e.g. 'https://www.youtube.com/embed/VIDEO_ID' (loads only when tapped)
   //   file: a video file in /public, e.g. '/intro.mp4'   poster: a thumbnail image in /public, e.g. '/intro-poster.jpg'
   video: { label: 'Watch: 60 seconds with Nick', embedUrl: null as string | null, file: null as string | null, poster: null as string | null },
-  limited: { text: 'Get my free preview for a limited time', ends: 'Ends Sunday at midnight (Central)' },
+  limited: { text: 'Free website previews this week', ends: 'Ends Sunday at midnight (Central)' },
   cta: 'Get my free website preview',
   flow: 'Fill out the form, get a text of your new site.',
   assurance: 'A custom preview for your business. No payment. No obligation.',
@@ -25,7 +25,7 @@ export const impression = {
   body: 'A referral, Google listing, or Facebook post gets someone curious. What they find next can decide whether they contact you.',
   big: {
     value: '39%',
-    text: 'of surveyed consumers said they’d **choose another business because it had a website and gave more credibility.**',
+    text: 'of surveyed consumers said they’d **passed on visiting or buying from a business because it had no website.**',
     source: "DreamHost's 2026 Local Business Trust Index",
     href: DREAMHOST,
   },
@@ -65,7 +65,7 @@ export const missed = {
   notification: { label: 'Example inquiry', app: 'New form submission', message: 'John is inquiring about “a quote for next week”.', when: 'now' },
   stat: {
     value: 78,
-    text: 'of consumers surveyed said they’ve **abandoned a business after a single unanswered call.**',
+    text: 'of consumers surveyed said they’ve **moved on from a business after it didn’t answer their call.**',
     sourceLabel: 'CallRail’s 2025 survey of 1,000 U.S. consumers',
     href: 'https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever',
   },
@@ -78,8 +78,9 @@ export const offer = {
   eyebrow: 'The monthly offer',
   headline: 'You run the business. I’ll run the website.',
   body: 'I’m Nick, a web designer in Fenton, Missouri. Building a website takes time, and keeping it current becomes another thing on your list. I’ll design it, build it, host it, and handle updates for you.',
-  compare: { lead: 'Many designers charge', was: '$299', now: '$0', tail: 'for a website preview' },
+  compare: { lead: 'Design previews can cost', was: '$299', now: '$0', tail: 'for a website preview' },
   badges: ['$0 upfront build fee', '$49.99 a month'],
+  priceNote: 'Cancel anytime. Other terms are covered on your booking call.',
   includedTitle: 'What’s included',
   included: [
     'Custom mobile-friendly design',
@@ -99,14 +100,18 @@ export const preview = {
     business: 'Business name',
     firstName: 'First name',
     email: 'Email',
-    phone: 'Phone number (optional, but recommended)',
-    phoneHint: 'Recommended so I can reach you fast. Only used to contact you about your preview.',
-    services: 'Services you offer',
+    phone: 'Phone number',
+    phoneHint: 'So I can text you your preview. Only used to contact you about it.',
+    services: 'Services you offer (optional)',
     servicesHint: 'List the main types of work your company does.',
-    about: 'Tell me about your business (optional)',
-    aboutHint: 'What you do, who you serve, and what makes you different.',
     link: 'Current website or social link (optional)',
+    hasWebsite: { label: 'Do you have a website right now?', options: ['No website', 'Yes, but it’s outdated', 'Yes, and it’s fine'] },
+    timeline: { label: 'How soon do you want a new site?', options: ['As soon as possible', 'In the next 1 to 3 months', 'Just exploring'] },
+    owner: 'I’m the owner, or I make decisions for this business.',
   },
+  priceLine: 'After your free preview: $0 upfront build fee, then $49.99 a month. Cancel anytime.',
+  chooseOne: 'Please choose one.',
+  confirmOwner: 'Please confirm this so I know you can make the decision.',
   submit: 'Get my free website preview',
   sending: 'Sending…',
   success: {
@@ -114,7 +119,7 @@ export const preview = {
     text: 'Thanks for sending your details. I’ll start on your free website preview and be in touch soon.',
   },
   fine: 'No payment. No obligation.',
-  consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts. Sharing your phone number is optional and isn’t required to get a preview.',
+  consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts.',
 };
 
 export const process = {

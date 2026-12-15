@@ -73,13 +73,21 @@ if (formEl) {
   formEl.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const field = (n: string) => formEl.elements.namedItem(n) as HTMLInputElement;
-    const biz = field('business'), first = field('firstName'), email = field('email'), phone = field('phone'), services = field('services'), hp = field('bot-field');
+    const biz = field('business'), first = field('firstName'), email = field('email'), phone = field('phone'), hp = field('bot-field');
     setErr('e-business', biz, biz.value.trim() ? '' : 'Please enter your business name.');
     setErr('e-first', first, first.value.trim() ? '' : 'Please enter your first name.');
     setErr('e-email', email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please enter a valid email address.');
     const digits = phone.value.replace(/\D/g, '').length;
-    setErr('e-phone', phone, !phone.value.trim() || (digits >= 10 && digits <= 15) ? '' : 'Please enter a valid phone number, or leave it blank.');
-    setErr('e-services', services, services.value.trim() ? '' : 'Please list the services you offer.');
+    setErr('e-phone', phone, digits >= 10 && digits <= 15 ? '' : 'Please enter a valid phone number.');
+    const group = (name: string, id: string, msg: string) => {
+      const boxes = [...formEl.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
+      const ok = boxes.some((b) => b.checked);
+      const p = document.getElementById(id)!; p.hidden = ok; p.textContent = ok ? '' : msg;
+      boxes.forEach((b) => b.setAttribute('aria-invalid', String(!ok)));
+    };
+    group('hasWebsite', 'e-hasWebsite', formEl.dataset.chooseOne || 'Please choose one.');
+    group('timeline', 'e-timeline', formEl.dataset.chooseOne || 'Please choose one.');
+    group('owner', 'e-owner', formEl.dataset.confirmOwner || 'Please confirm this.');
     const bad = formEl.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]');
     if (bad) { bad.focus(); show('Please fix the highlighted fields.', 'error'); return; }
     if (hp.value) return; // bot
@@ -95,6 +103,7 @@ if (formEl) {
       const fromNetlify = res.headers.has('x-nf-request-id') || /netlify/i.test(res.headers.get('server') || '');
       if (!res.ok || !fromNetlify) throw new Error('Not accepted by Netlify (status ' + res.status + ')');
       formEl.hidden = true; success.hidden = false; success.focus();
+      (window as unknown as { fbq?: (...a: string[]) => void }).fbq?.('track', 'Lead'); // only exists when a Meta Pixel ID is set
     } catch (err) {
       console.error('[preview form]', err);
       const mail = formEl.dataset.fallbackEmail;

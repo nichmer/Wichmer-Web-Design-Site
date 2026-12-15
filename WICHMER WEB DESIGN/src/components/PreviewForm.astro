@@ -19,7 +19,7 @@ const tally = site.form.tallyEmbedUrl;
           <script is:inline>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
         </>
       ) : (
-        <form id="preview-form" name="free-preview" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-sending={c.sending} data-fallback-email={site.contactEmail ?? undefined} novalidate>
+        <form id="preview-form" name="free-preview" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-sending={c.sending} data-choose-one={c.chooseOne} data-confirm-owner={c.confirmOwner} data-fallback-email={site.contactEmail ?? undefined} novalidate>
           <input type="hidden" name="form-name" value="free-preview" />
           <p class="hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <div class="field">
@@ -40,25 +40,43 @@ const tally = site.form.tallyEmbedUrl;
           <div class="field mt-4">
             <label for="f-phone">{c.fields.phone}</label>
             <p class="hint" id="h-phone">{c.fields.phoneHint}</p>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(314) 555-0123" aria-describedby="h-phone e-phone" />
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(314) 555-0123" required aria-describedby="h-phone e-phone" />
             <p class="err" id="e-phone" hidden></p>
           </div>
           <div class="field mt-4">
             <label for="f-services">{c.fields.services}</label>
             <p class="hint" id="h-services">{c.fields.servicesHint}</p>
-            <input id="f-services" name="services" type="text" placeholder="e.g. lawn care, landscaping" required aria-describedby="h-services e-services" />
+            <input id="f-services" name="services" type="text" placeholder="e.g. lawn care, landscaping" aria-describedby="h-services e-services" />
             <p class="err" id="e-services" hidden></p>
           </div>
-          <div class="field mt-4">
-            <label for="f-about">{c.fields.about}</label>
-            <p class="hint" id="h-about">{c.fields.aboutHint}</p>
-            <textarea id="f-about" name="about" rows="5" aria-describedby="h-about"></textarea>
-          </div>
+          <fieldset class="choice-group mt-4" aria-describedby="e-hasWebsite">
+            <legend>{c.fields.hasWebsite.label}</legend>
+            <div class="choice-list">
+              {c.fields.hasWebsite.options.map((o) => (
+                <label class="choice"><input type="radio" name="hasWebsite" value={o} required /><span>{o}</span></label>
+              ))}
+            </div>
+            <p class="err" id="e-hasWebsite" hidden></p>
+          </fieldset>
+          <fieldset class="choice-group mt-4" aria-describedby="e-timeline">
+            <legend>{c.fields.timeline.label}</legend>
+            <div class="choice-list">
+              {c.fields.timeline.options.map((o) => (
+                <label class="choice"><input type="radio" name="timeline" value={o} required /><span>{o}</span></label>
+              ))}
+            </div>
+            <p class="err" id="e-timeline" hidden></p>
+          </fieldset>
           <div class="field mt-4">
             <label for="f-link">{c.fields.link}</label>
             <input id="f-link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" />
           </div>
-          <button type="submit" class="btn btn-block mt-6 w-full"><span data-submit-label>{c.submit}</span><Arrow /></button>
+          <div class="choice-group mt-4">
+            <label class="choice"><input id="f-owner" type="checkbox" name="owner" value="yes" required aria-describedby="e-owner" /><span>{c.fields.owner}</span></label>
+            <p class="err" id="e-owner" hidden></p>
+          </div>
+          <p class="price-line mt-5">{c.priceLine}</p>
+          <button type="submit" class="btn btn-block mt-4 w-full"><span data-submit-label>{c.submit}</span><Arrow /></button>
           <p class="mt-3 text-center text-[.9rem] font-semibold text-mute">{c.fine}</p>
           <p class="consent">{c.consent} <a href="/privacy/">Privacy Policy</a></p>
           <p id="form-status" class="mt-4 rounded-lg px-4 py-3 text-[.95rem] font-semibold" role="status" aria-live="polite" hidden></p>

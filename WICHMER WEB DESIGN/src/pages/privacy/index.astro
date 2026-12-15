@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { site } from '../../config/site';
-const updated = 'December 10, 2026';
+const updated = 'December 15, 2026';
 ---
 <Base title={`Privacy Policy | ${site.name}`} description={`How ${site.name} collects and uses the information you send through the free website preview form.`} skipTo="#policy" skipLabel="Skip to the privacy policy">
   <Header />
@@ -19,9 +19,10 @@ const updated = 'December 10, 2026';
       <ul>
         <li>Your business name and your first name</li>
         <li>Your email address</li>
-        <li>Your phone number (optional)</li>
-        <li>The services your business offers</li>
-        <li>A description of your business (optional)</li>
+        <li>Your phone number</li>
+        <li>The services your business offers (optional)</li>
+        <li>Whether you have a website now, and how soon you want a new one</li>
+        <li>Your confirmation that you are the owner or make decisions for the business</li>
         <li>Your current website or social media link (optional)</li>
       </ul>
       <p>Like most websites, the host that serves this site may automatically log basic technical details such as your IP address, browser type and the pages you request. I don’t use this site to build advertising profiles of visitors.</p>
@@ -37,9 +38,10 @@ const updated = 'December 10, 2026';
       <h2>Who else sees it</h2>
       <p>I don’t sell or rent your information. It may be handled by the service providers I use to run this site, such as my website host and form handler (Netlify), which receives your submission, and my email provider. They process it only to provide their service to me. I may also disclose information if the law requires it.</p>
       <p>If you arrive from a Facebook or Instagram ad, Meta collects its own data about that visit under Meta’s own privacy policy. That’s separate from this site.</p>
+      {site.metaPixelId && <p>This site uses the Meta Pixel, which sends Meta information about your visit (such as the pages you view) and whether you submit the free-preview form. I use that only to measure and improve my ads. It is not used to sell your information.</p>}
 
       <h2>Texts and calls</h2>
-      <p>If you give me your phone number, I may call or text you about your preview request and your project. Message and data rates may apply. Reply <strong>STOP</strong> to any text to opt out, or tell me you’d rather not be called. Giving a phone number is optional and you can still get a free preview without it.</p>
+      <p>Because I send your preview by text, a phone number is needed to request one. I may call or text you about your preview request and your project. Message and data rates may apply. Reply <strong>STOP</strong> to any text to opt out, or tell me you’d rather not be called.</p>
 
       <h2>How long I keep it</h2>
       <p>I keep your information for as long as I need it to respond to you and, if you become a customer, to provide your services. If you don’t go forward, I’ll delete your submission when you ask.</p>
