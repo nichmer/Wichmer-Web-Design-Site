@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { start as c } from '../../data/content';
+import { site } from '../../config/site';
+const live = !!site.checkoutUrl;
+---
+<Base title={`Start your website | ${site.name}`} description={`Start your website plan: $0 upfront build fee, then $47 a month. Hosting, maintenance and updates included. Cancel with 30 days’ written notice.`} skipTo="#start" skipLabel="Skip to the plan" noindex={!live}>
+  <Header />
+  <main id="start" class="on-dark section">
+    <div class="wrap mx-auto max-w-3xl text-center">
+      <p class="eyebrow justify-center text-lime">{c.eyebrow}</p>
+      <h1 class="display h2 mt-4">{c.headline}</h1>
+      <p class="lede-dark mx-auto mt-5 max-w-xl text-[1.125rem]">{c.body}</p>
+    </div>
+
+    <div class="wrap mx-auto mt-10 max-w-xl">
+      <div class="glass-stage">
+        <div class="glass p-6 text-left md:p-9">
+          <p class="text-[.8rem] font-extrabold uppercase tracking-[.14em] text-sage">{c.planTitle}</p>
+          <p class="display mt-2 flex flex-wrap items-baseline gap-x-3 leading-none">
+            <span class="text-[clamp(3.4rem,2rem+7vw,5rem)] text-lime">{c.price}</span>
+            <span class="text-[1.25rem] font-bold text-on-forest-mute">{c.per}</span>
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-3">
+            {c.badges.map((b, i) => (
+              <li class={'inline-block rounded-full px-4 py-2 text-[.95rem] font-extrabold uppercase tracking-[.08em] ' + (i === 0 ? 'bg-black text-warm shadow-[inset_0_0_0_1.5px_rgba(255,255,255,.16)]' : 'pill-navy')}>{b}</li>
+            ))}
+          </ul>
+          <p class="mt-3 text-[.95rem] font-semibold text-on-forest-mute">{c.note}</p>
+
+          <p class="mt-7 text-[.75rem] font-extrabold uppercase tracking-[.16em] text-sage">{c.includedTitle}</p>
+          <ul class="mt-3 grid gap-3">
+            {c.included.map((i) => (
+              <li class="flex items-start gap-3 text-[1.0625rem] font-semibold">
+                <svg class="mt-1 flex-none text-lime" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{i}
+              </li>
+            ))}
+          </ul>
+
+          {live ? (
+            <>
+              <a href={site.checkoutUrl!} class="btn btn-full mt-8" rel="noopener">{c.cta}<Arrow /></a>
+              <p class="mt-3 text-center text-[.85rem] font-semibold text-on-forest-mute">{c.billing}</p>
+            </>
+          ) : (
+            <>
+              <a href="/#preview" class="btn btn-full mt-8">{c.fallbackCta}<Arrow /></a>
+              <p class="mt-3 text-center text-[.9rem] font-semibold text-on-forest-mute">{c.fallbackNote}</p>
+            </>
+          )}
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-[1rem] text-on-forest-mute">
+        {c.unsure}{' '}
+        <a href="/#preview" class="font-bold text-warm underline underline-offset-4 hover:text-lime">{c.previewLink}</a>
+        {site.bookingUrl && <>
+          <span aria-hidden="true"> · </span>
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-warm underline underline-offset-4 hover:text-lime">{c.callLink}</a>
+        </>}
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Base>

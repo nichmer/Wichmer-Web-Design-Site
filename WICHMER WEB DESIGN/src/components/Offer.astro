@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import headshot from '../assets/brand/nick-headshot.png';
 import { offer as c } from '../data/content';
+import { site } from '../config/site';
 ---
 <section id="offer" class="on-tint section">
   <div class="wrap grid items-start gap-10 md:grid-cols-[1fr_1fr] md:gap-14">
@@ -39,6 +40,7 @@ import { offer as c } from '../data/content';
         ))}
       </ul>
       <a href="#preview" class="btn btn-block mt-8" data-cta>{c.cta}<Arrow /></a>
+      {site.checkoutUrl && <p class="mt-4 text-center text-[.95rem] font-semibold text-on-forest-mute">Already seen your preview? <a href="/start/" class="font-bold text-warm underline underline-offset-4 hover:text-lime">Start your website</a></p>}
     </div>
   </div>
 </section>

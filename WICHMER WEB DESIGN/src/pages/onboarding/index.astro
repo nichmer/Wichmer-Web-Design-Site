@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import TermsText from '../../components/TermsText.astro';
+import { onboarding as c } from '../../data/content';
+import { termsTitle, termsVersion } from '../../data/terms';
+import { site } from '../../config/site';
+const live = !!site.onboardingPaymentUrl;
+const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=true` : null;
+---
+<Base title={`Client onboarding | ${site.name}`} description={`Client onboarding for ${site.name}: final design details, agreement and payment.`} skipTo="#onboarding" skipLabel="Skip to onboarding" noindex>
+  <Header />
+  <main id="onboarding" class="on-light section ob">
+    <div class="wrap mx-auto max-w-3xl text-center">
+      <p class="eyebrow justify-center text-forest">{c.eyebrow}</p>
+      <h1 class="display h2 mt-4 text-forest">{c.headline}</h1>
+      <p class="lede-light mx-auto mt-5 max-w-xl text-[1.125rem]">{c.body}</p>
+      <ul class="ob-timeline mx-auto mt-7 max-w-xl text-left">
+        {c.timeline.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+
+    <div class="wrap mx-auto mt-12 max-w-3xl">
+      <!-- Step 1: final design questionnaire (Google Form) -->
+      <section class="ob-step" aria-labelledby="ob-s1">
+        <div class="ob-step-head">
+          <span class="ob-num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="ob-s1" class="ob-h">{c.formStep.title}</h2>
+            <p class="ob-sub">{c.formStep.body}</p>
+          </div>
+        </div>
+        <div class="ob-card ob-frame-wrap">
+          {formSrc ? (
+            <iframe class="ob-frame" src={formSrc} title={c.formStep.frameTitle} loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+          ) : (
+            <p class="p-6 font-semibold">The onboarding form isn’t connected yet.</p>
+          )}
+        </div>
+        {site.onboardingFormUrl && (
+          <p class="ob-small">{c.formStep.fallback} <a href={site.onboardingFormUrl} target="_blank" rel="noopener noreferrer">{c.formStep.fallbackLink}</a>.</p>
+        )}
+      </section>
+
+      <!-- Step 2: agreement and payment -->
+      <section class="ob-step" aria-labelledby="ob-s2">
+        <div class="ob-step-head">
+          <span class="ob-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="ob-s2" class="ob-h">{c.payStep.title}</h2>
+            <p class="ob-sub">{c.payStep.body}</p>
+          </div>
+        </div>
+
+        <div class="ob-card ob-pay">
+          <p class="ob-price"><span class="ob-amt">{c.payStep.price}</span><span class="ob-per">{c.payStep.per}</span></p>
+          <p class="ob-price-note">{c.payStep.priceNote}</p>
+
+          <ul class="ob-checks">
+            {c.payStep.included.map((i) => (
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{i}</li>
+            ))}
+          </ul>
+          <ul class="ob-facts">
+            {c.payStep.facts.map((f) => <li>{f}</li>)}
+          </ul>
+
+          <p class="ob-terms-lead">{c.payStep.termsLead} <a href="/onboarding/terms/" data-terms-open>{c.payStep.termsLink}</a> {c.payStep.termsTail}</p>
+
+          <form id="ob-pay-form" class="ob-agree-form" action={live ? site.onboardingPaymentUrl! : undefined} method="get">
+            <label class="ob-check">
+              <input id="ob-agree" type="checkbox" required disabled={!live} />
+              <span>{c.payStep.agree} <a href="/onboarding/terms/" data-terms-open>{c.payStep.termsLink}</a>.</span>
+            </label>
+            <button id="ob-pay" class="btn btn-full mt-5" type="submit" data-live={live ? 'true' : 'false'} disabled={!live}>{c.payStep.cta}<Arrow /></button>
+            {live
+              ? <p class="ob-small mt-3 text-center">{c.payStep.secure}</p>
+              : <p class="ob-small mt-3 text-center">{c.payStep.offNote}</p>}
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Apple-style terms sheet -->
+  <dialog id="ob-terms" class="ob-sheet" aria-labelledby="ob-terms-title">
+    <div class="ob-sheet-head">
+      <div>
+        <h2 id="ob-terms-title">{c.sheet.title}</h2>
+        <p>{c.sheet.updated} {termsVersion}</p>
+      </div>
+      <button type="button" class="ob-x" data-terms-close aria-label={c.sheet.close}>×</button>
+    </div>
+    <div class="ob-sheet-scroll terms" tabindex="0">
+      <h3 class="terms-title">{termsTitle}</h3>
+      <TermsText />
+    </div>
+    <div class="ob-sheet-foot">
+      <a href="/onboarding/terms/" target="_blank" rel="noopener">{c.sheet.page}</a>
+      <div class="flex gap-3">
+        <button type="button" class="ob-ghost" data-terms-close>{c.sheet.close}</button>
+        <button type="button" class="btn ob-agree-btn" data-terms-agree>{c.sheet.agree}</button>
+      </div>
+    </div>
+  </dialog>
+  <Footer />
+</Base>
+
+<script>
+  const dlg = document.getElementById('ob-terms') as HTMLDialogElement | null;
+  const box = document.getElementById('ob-agree') as HTMLInputElement | null;
+  const pay = document.getElementById('ob-pay') as HTMLButtonElement | null;
+  const live = pay?.dataset.live === 'true';
+
+  // The payment button stays off until the box is ticked (without scripts, the required box still blocks the form).
+  const sync = () => { if (pay && live && box) pay.disabled = !box.checked; };
+  box?.addEventListener('change', sync);
+  sync();
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-terms-open]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (dlg && typeof dlg.showModal === 'function') { e.preventDefault(); dlg.showModal(); dlg.querySelector<HTMLElement>('.ob-sheet-scroll')?.scrollTo(0, 0); }
+    });
+  });
+  document.querySelectorAll('[data-terms-close]').forEach((b) => b.addEventListener('click', () => dlg?.close()));
+  document.querySelector('[data-terms-agree]')?.addEventListener('click', () => {
+    if (box && !box.disabled) { box.checked = true; box.dispatchEvent(new Event('change')); }
+    dlg?.close();
+    (live ? pay : box)?.focus();
+  });
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

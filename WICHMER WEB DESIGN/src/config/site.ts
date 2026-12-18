@@ -3,7 +3,7 @@ export const site = {
   name: 'Wichmer Web Design',
   tagline: 'Web design for St. Louis small businesses',
   description:
-    'A free custom website preview for your St. Louis-area business. I design, build, host and maintain your site for $49.99 a month with a $0 upfront build fee.',
+    'A free custom website preview for your St. Louis-area business. I design, build, host and maintain your site for $47 a month with a $0 upfront build fee.',
   // Meta (Facebook/Instagram) Pixel ID. Leave null until you have one: nothing loads while it is null.
   // When set, the page reports PageView and a Lead event when the free-preview form is accepted.
   metaPixelId: null as string | null,
@@ -14,6 +14,17 @@ export const site = {
 
   // Public scheduling page for the optional "book a call" card shown after the free-preview form is sent. null hides the card.
   bookingUrl: 'https://calendly.com/nicholaswichmer' as string | null,
+
+  // Stripe Payment Link for the "Start your website" page (/start/). Create a subscription Payment Link in Stripe
+  // (Products > Payment Links) at $47 per month and paste its URL here. null = checkout is not connected yet:
+  // the page then sends visitors to the free preview form instead and is hidden from search engines.
+  checkoutUrl: null as string | null,
+
+  // Client onboarding page (/onboarding/). The Google Form is the final-design questionnaire shown in step 2.
+  onboardingFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfgny832FkPgnoKhJ2fY9Fko9myxKSGGPlXHUb8mz5ydjQHXw/viewform' as string | null,
+  // Stripe Payment Link for the $47-a-month subscription. Paste it here and the "Agree and continue to payment" button turns on.
+  // null = the button stays switched off. (In Stripe, add a 14-day free trial so the first charge lands 14 days after setup.)
+  onboardingPaymentUrl: null as string | null,
 
   // The free-preview form. By default it is a Netlify Form (submissions appear in the Netlify dashboard under
   // Forms, and email notifications are set up there). Set tallyEmbedUrl to use a Tally embed instead.

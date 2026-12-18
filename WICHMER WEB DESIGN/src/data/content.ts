@@ -94,8 +94,8 @@ export const offer = {
   headline: 'You run the business. I’ll run the website.',
   body: 'I’m Nick, a web designer in Fenton, Missouri. Building a website takes time, and keeping it current becomes another thing on your list. I’ll design it, build it, host it, and handle updates for you.',
   compare: { lead: 'Design previews can cost', was: '$299', now: '$0', tail: 'for a website preview' },
-  badges: ['$0 upfront build fee', '$49.99 a month'],
-  priceNote: 'Cancel anytime. Other terms are covered on your booking call.',
+  badges: ['$0 upfront build fee', '$47 a month'],
+  priceNote: 'Cancel with 30 days’ written notice. Other terms are covered on your booking call.',
   includedTitle: 'What’s included',
   included: [
     'Custom mobile-friendly design',
@@ -124,7 +124,7 @@ export const preview = {
     timeline: { label: 'How soon do you want a new site?', options: ['As soon as possible', 'In the next 1 to 3 months', 'Just exploring'] },
     owner: 'I’m the owner, or I make decisions for this business.',
   },
-  priceLine: 'After your free preview: $0 upfront build fee, then $49.99 a month. Cancel anytime.',
+  priceLine: 'After your free preview: $0 upfront build fee, then $47 a month. Cancel with 30 days’ written notice.',
   chooseOne: 'Please choose one.',
   choosePlaceholder: 'Choose one',
   confirmOwner: 'Please confirm this so I know you can make the decision.',
@@ -153,4 +153,78 @@ export const process = {
     'I send you the site. It’s all yours.',
   ],
   footnote: 'I’m your website guy for changes and maintenance, all for a low monthly subscription.',
+};
+
+export const start = {
+  eyebrow: 'Ready to go live?',
+  headline: 'Start your website.',
+  body: 'You’ve seen what it could look like. Start your plan and I’ll build it, host it, and keep it current for you.',
+  planTitle: 'Your website plan',
+  price: '$47',
+  per: 'a month',
+  badges: ['$0 upfront build fee', '30 days’ notice to cancel'],
+  note: 'Other terms are covered on your booking call.',
+  includedTitle: 'What’s included',
+  included: [
+    'Custom mobile-friendly design',
+    'Lead form',
+    'Hosting and maintenance',
+    'Ongoing updates',
+  ],
+  cta: 'Start my website',
+  billing: 'Secure checkout by Stripe. I never see or store your card details.',
+  fallbackCta: 'Get my free website preview',
+  fallbackNote: 'Online checkout isn’t open yet. Start with the free preview and I’ll take it from there.',
+  unsure: 'Not sure yet?',
+  previewLink: 'Get your free preview first',
+  callLink: 'Book a quick call',
+};
+
+// Client onboarding page (/onboarding/): final design questionnaire, agreement and payment.
+export const onboarding = {
+  eyebrow: 'Client onboarding',
+  headline: 'Thank you for choosing Wichmer Web Design.',
+  body: 'Please take a moment to fill out the form below for your final design details, then review the agreement and complete payment.',
+  timeline: [
+    'Your design process starts once your payment is complete.',
+    'Your monthly payments start 2 weeks after you complete payment. That gives me time to finish your site before your subscription officially begins.',
+  ],
+  formStep: {
+    title: 'Your Final Design Details',
+    body: 'This takes about 5 minutes. Anything you don’t have handy, leave blank and I’ll take care of it.',
+    fallback: 'Form not loading?',
+    fallbackLink: 'Open it in a new tab',
+    frameTitle: 'Client onboarding form',
+  },
+  payStep: {
+    title: 'Agreement And Payment',
+    body: 'Your website and its monthly maintenance, together in one simple monthly plan.',
+    price: '$47',
+    per: 'a month',
+    priceNote: 'Website purchase and monthly maintenance',
+    included: [
+      'Your custom website, designed and built for you',
+      'Hosting, security and ongoing upkeep',
+      'Up to 30 minutes of content updates each month',
+    ],
+    facts: [
+      'No upfront cost. No down payment.',
+      'Your first payment is 2 weeks after you complete payment.',
+      'Cancel with 30 days’ written notice.',
+    ],
+    termsLead: 'Please read the',
+    termsLink: 'Terms and Conditions',
+    termsTail: 'before you continue.',
+    agree: 'I have read and agree to the',
+    cta: 'Agree and continue to payment',
+    secure: 'Payment is handled securely by Stripe. I never see or store your card details.',
+    offNote: 'Payment isn’t connected yet. This button will turn on once the payment link is added.',
+  },
+  sheet: {
+    title: 'Terms and Conditions',
+    updated: 'Last updated',
+    close: 'Close',
+    agree: 'I Agree',
+    page: 'Open in a new page',
+  },
 };
