@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { site } from '../../config/site';
-const updated = 'December 18, 2026';
+const updated = 'December 22, 2026';
 ---
 <Base title={`Privacy Policy | ${site.name}`} description={`How ${site.name} collects and uses the information you send through the free website preview form.`} skipTo="#policy" skipLabel="Skip to the privacy policy">
   <Header />
@@ -40,6 +40,7 @@ const updated = 'December 18, 2026';
       <p>If you arrive from a Facebook or Instagram ad, Meta collects its own data about that visit under Meta’s own privacy policy. That’s separate from this site.</p>
       {(site.checkoutUrl || site.onboardingPaymentUrl) && <p>If you start a website plan, you’ll pay on a checkout page run by Stripe. Your payment details go directly to Stripe under its own privacy policy. I never see or store your card number.</p>}
       {site.onboardingFormUrl && <p>If you become a client, the onboarding questionnaire is a Google Form. What you enter there, such as your business details, services and the email where you want new leads sent, is handled by Google under Google’s own privacy policy.</p>}
+      <p>If you sign the service agreement on the client onboarding page, I collect your legal name, legal business name, position or title, email address, typed signature, and the date and time you accepted. Netlify stores this for me as a record of the agreement.</p>
       {site.bookingUrl && <p>If you choose to book a call, you’ll go to a scheduling page run by Calendly. Whatever you enter there, such as your name, email and the time you pick, is handled by Calendly under its own privacy policy.</p>}
       {site.metaPixelId && <p>This site uses the Meta Pixel, which sends Meta information about your visit (such as the pages you view) and whether you submit the free-preview form. I use that only to measure and improve my ads. It is not used to sell your information.</p>}
 

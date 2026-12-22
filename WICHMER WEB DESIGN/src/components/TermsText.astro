@@ -1,6 +1,5 @@
 ---
 import { termsIntro, termsSections, type Block } from '../data/terms';
-// Blank signature lines are always in the HTML but only shown on the printable copy (see .print-sign in global.css).
 const isList = (b: Block): b is { list: string[] } => typeof b !== 'string';
 ---
 <div class="terms-body">
@@ -16,28 +15,6 @@ const isList = (b: Block): b is { list: string[] } => typeof b !== 'string';
           {c.blocks.map((b) => (isList(b) ? <ul>{b.list.map((i) => <li>{i}</li>)}</ul> : <p>{b}</p>))}
         </div>
       ))}
-      {s.id === '15' && (
-        <>
-        <div class="sig-grid">
-          <div>
-            <p class="sig-who">Client</p>
-            <p class="sig-line">Business Name:</p>
-            <p class="sig-line">Client Name:</p>
-            <p class="sig-line">Email:</p>
-            <p class="sig-line">Signature:</p>
-            <p class="sig-line">Date:</p>
-          </div>
-          <div>
-            <p class="sig-who">Wichmer Web Design</p>
-            <p>Representative: Nicholas Wichmer</p>
-            <p class="sig-line">Email:</p>
-            <p class="sig-line">Signature:</p>
-            <p class="sig-line">Date:</p>
-          </div>
-        </div>
-        <p class="sig-plain"><strong>Wichmer Web Design</strong><br />Representative: Nicholas Wichmer</p>
-        </>
-      )}
     </section>
   ))}
 </div>

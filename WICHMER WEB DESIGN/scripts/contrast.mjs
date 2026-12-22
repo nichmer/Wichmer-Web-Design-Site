@@ -7,10 +7,11 @@ if (args.length === 2) { console.log(C(args[0], args[1]).toFixed(2) + ':1'); pro
 const css = readFileSync(new URL('../src/styles/brand.css', import.meta.url), 'utf8');
 const t = Object.fromEntries([...css.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
 const pairs = [
-  ['ink', 'lime', 4.5], ['forest', 'lime', 4.5], ['lime', 'forest', 4.5], ['lime', 'forest-deep', 4.5], ['lime', 'forest-mid', 4.5],
+  ['ink', 'tan', 4.5], ['forest', 'tan', 4.5], ['tan', 'forest', 4.5], ['tan', 'forest-deep', 4.5], ['tan', 'forest-mid', 4.5],
   ['ink', 'warm', 4.5], ['mute', 'warm', 4.5], ['mute', 'warm-deep', 4.5], ['forest', 'warm', 4.5],
   ['on-forest', 'forest', 4.5], ['on-forest-mute', 'forest', 4.5], ['on-forest-mute', 'forest-deep', 4.5], ['on-forest', 'forest-mid', 4.5], ['sage', 'forest', 4.5],
-  ['ink', 'lime-hover', 4.5],
+  ['ink', 'tan-hover', 4.5],
+  ['on-forest', 'black', 4.5], ['on-forest-mute', 'black', 4.5], ['tan', 'black', 4.5], ['tan-hover', 'black', 4.5], ['sage', 'black', 4.5], ['black', 'tan', 4.5], ['tan-hover', 'forest', 4.5],
 ];
 let fail = 0;
 for (const [fg, bg, min] of pairs) {

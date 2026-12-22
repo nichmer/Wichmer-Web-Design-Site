@@ -4,7 +4,7 @@
 
 export const monthlyFee = '$47';
 export const billingDelayDays = 14;
-export const termsVersion = 'December 18, 2026';
+export const termsVersion = 'December 22, 2026';
 
 export type Block = string | { list: string[] };
 export interface Clause { id: string; title: string; blocks: Block[] }
@@ -26,7 +26,7 @@ export const termsSections: Section[] = [
       ] },
       { id: '1.2', title: 'No Upfront Website Design Fee', blocks: [
         'There is no upfront website design fee. There is no deposit, no down payment, and no final payment due before the website is launched. The cost of designing and developing the Client’s website is included in the monthly fee described in Section 2.1.',
-        `The Designer will begin the design process after the Client has submitted the onboarding form and completed the payment setup. Design work will not begin until the payment setup is complete. The Client’s first monthly payment will be charged ${billingDelayDays} days after the Client completes the payment setup (the “Billing Start Date”). This gives the Designer time to complete the website before the monthly subscription begins.`,
+        `The Designer will begin the design process after the Client has submitted the onboarding form and completed the payment setup. Design work will not begin until the payment setup is complete. The Client’s first monthly payment will be charged ${billingDelayDays} days after the Client completes the payment setup (the “Billing Start Date”). This gives the Designer time to complete the website before the monthly subscription begins. The period before the Billing Start Date is a free trial: nothing is charged when the Client completes the payment setup, and the Client may cancel without charge as described in Section 6.1.`,
       ] },
       { id: '1.3', title: 'Design Process & Initial Revisions', blocks: [
         'The Client will have an opportunity to review the website during the design process and request reasonable revisions consistent with the originally agreed scope and design direction. The Designer will work in good faith to create a website consistent with the Client’s approved design direction, branding, business information, and materials.',
@@ -139,7 +139,8 @@ export const termsSections: Section[] = [
     id: '6', title: 'Cancellation & Website Transfer',
     clauses: [
       { id: '6.1', title: 'Cancellation', blocks: [
-        'Either the Client or Designer may terminate the ongoing Website Care Plan by providing 30 days’ written notice. Cancellation of the monthly Website Care Plan does not entitle the Client to a refund of monthly fees already earned or paid.',
+        'Before the Billing Start Date, the Client may cancel at any time by written notice, including email or text message, and will not be charged. A Client who cancels before the first monthly fee is paid receives no ownership of, or right to use or receive, the website design or any work prepared by the Designer. The Client’s own materials remain the Client’s property.',
+        'After the Billing Start Date, either the Client or Designer may terminate the ongoing Website Care Plan by providing 30 days’ written notice. Cancellation of the monthly Website Care Plan does not entitle the Client to a refund of monthly fees already earned or paid.',
       ] },
       { id: '6.2', title: 'Transfer Upon Cancellation', blocks: [
         'If the Client cancels the Website Care Plan but wishes to keep the website operational, the Client will become responsible for obtaining and paying for its own compatible hosting or platform account. The Client is solely responsible for all future platform, hosting, domain, software, email, SMS, telephone, or other third-party charges associated with operating the website. Third-party platform pricing and transfer policies are controlled by the applicable provider and may change. The Designer does not guarantee that the Client’s future independent platform cost will remain any specific amount. If the Client chooses to move the website to an entirely different platform requiring rebuilding, recreation, redesign, manual migration, or custom development, such work is not included in the free standard account-transfer assistance and may be quoted separately. Once the transfer has been completed, the Designer will no longer be responsible for hosting, maintaining, updating, monitoring, or supporting the website unless the parties enter into a new written agreement.',
@@ -214,9 +215,12 @@ export const termsSections: Section[] = [
     ],
   },
   {
-    id: '15', title: 'Signatures',
+    id: '15', title: 'Electronic Signatures & Acceptance',
     blocks: [
-      'By signing below, or by electronically accepting this Agreement by selecting “I Agree,” both parties acknowledge that they have read, understood, and agreed to the terms of this Agreement.',
+      'By selecting “I Agree,” the Client electronically signs this Agreement and agrees to be bound by its terms. The Client confirms that they are authorized to enter into this Agreement on behalf of the identified business.',
+      'Both parties consent to conducting this transaction electronically and agree that electronic acceptance has the same effect as a handwritten signature.',
+      'Service Provider: Nicholas Wichmer, doing business as Wichmer Web Design and Solutions.',
+      'This Agreement becomes effective upon the Client’s electronic acceptance.',
     ],
   },
 ];

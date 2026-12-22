@@ -7,9 +7,9 @@
   --color-warm-deep: #ece4d3;     /* tint band */
   --color-ink: #17201b;           /* dark text */
   --color-mute: #4a564f;          /* body text on warm: 6.8:1 */
-  --color-lime: #acf806;          /* sampled from the logo: button accent */
-  --color-lime-hover: #c4ff3a;
-  --color-black: #0b0e0c;         /* true black accent: pills, chips, step badges */
+  --color-tan: #d8bc90;           /* champagne tan: buttons, highlights, small accents */
+  --color-tan-hover: #ecd7b0;     /* lighter tan: hover + button top light */
+  --color-black: #0a0c0b;         /* main dark: hero, form, footer, cards */
   --color-sage: #b9d3c3;          /* soft tint on forest */
   --color-on-forest: #f6f1e7;
   --color-on-forest-mute: #b9ccc1;

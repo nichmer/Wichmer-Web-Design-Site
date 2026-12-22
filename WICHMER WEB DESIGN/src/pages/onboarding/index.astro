@@ -2,10 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Arrow from '../../components/Arrow.astro';
 import TermsText from '../../components/TermsText.astro';
 import { onboarding as c } from '../../data/content';
-import { termsTitle, termsVersion } from '../../data/terms';
+import { termsTitle, termsVersion, billingDelayDays } from '../../data/terms';
 import { site } from '../../config/site';
 const live = !!site.onboardingPaymentUrl;
 const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=true` : null;
@@ -54,30 +53,56 @@ const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=tru
           </div>
         </div>
 
-        <div class="ob-card ob-pay">
-          <p class="ob-price"><span class="ob-amt">{c.payStep.price}</span><span class="ob-per">{c.payStep.per}</span></p>
-          <p class="ob-price-note">{c.payStep.priceNote}</p>
+        <div class="trial-card on-dark sheen">
+          <h3 class="trial-title">{c.payStep.trialTitle}</h3>
 
-          <ul class="ob-checks">
-            {c.payStep.included.map((i) => (
-              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{i}</li>
+          <div class="trial-box">
+            <p class="trial-label">{c.payStep.dueLabel}</p>
+            <p class="trial-due">{c.payStep.due}</p>
+            <div class="trial-row">
+              <p>{c.payStep.afterLabel}</p>
+              <p class="trial-price">{c.payStep.price}</p>
+            </div>
+          </div>
+
+          <p class="trial-note">{c.payStep.beginsLead} <span data-begins data-days={billingDelayDays}>{c.payStep.beginsFallback}</span>{c.payStep.beginsTail} {c.payStep.after}</p>
+
+          <form id="ob-pay-form" name="agreement" method="POST" action="/onboarding/" data-netlify="true" netlify-honeypot="bot-field" class="ob-agree-form trial-form form-glass" novalidate
+            data-pay={site.onboardingPaymentUrl ?? ''} data-saving={c.payStep.saving} data-failed={c.payStep.saveFailed} data-errors={JSON.stringify(c.payStep.errors)}>
+            <input type="hidden" name="form-name" value="agreement" />
+            <input type="hidden" name="agreementVersion" value={termsVersion} />
+            <input type="hidden" name="acceptedAt" value="" />
+            <p class="hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+            <p class="sign-title">{c.payStep.signTitle}</p>
+            {([
+              ['legalName', 'text', 'name'],
+              ['businessName', 'text', 'organization'],
+              ['positionTitle', 'text', 'organization-title'],
+              ['email', 'email', 'email'],
+              ['signature', 'text', 'off'],
+            ] as const).map(([key, type, auto]) => (
+              <div class="field mt-3">
+                <label for={`s-${key}`}>{c.payStep.fields[key]}</label>
+                {key === 'signature' && <p class="hint" id="h-signature">{c.payStep.fields.signatureHint}</p>}
+                <input id={`s-${key}`} name={key} type={type} autocomplete={auto} required class={key === 'signature' ? 'sign-input' : undefined} aria-describedby={key === 'signature' ? 'h-signature se-signature' : `se-${key}`} />
+                <p class="err" id={`se-${key}`} hidden></p>
+              </div>
             ))}
-          </ul>
-          <ul class="ob-facts">
-            {c.payStep.facts.map((f) => <li>{f}</li>)}
-          </ul>
 
-          <p class="ob-terms-lead">{c.payStep.termsLead} <a href="/onboarding/terms/" data-terms-open>{c.payStep.termsLink}</a> {c.payStep.termsTail}</p>
-
-          <form id="ob-pay-form" class="ob-agree-form" action={live ? site.onboardingPaymentUrl! : undefined} method="get">
-            <label class="ob-check">
-              <input id="ob-agree" type="checkbox" required disabled={!live} />
-              <span>{c.payStep.agree} <a href="/onboarding/terms/" data-terms-open>{c.payStep.termsLink}</a>.</span>
+            <label class="trial-check">
+              <input id="ob-agree" name="agreedToAgreement" value="Yes" type="checkbox" required />
+              <span>{c.payStep.agree} <a href="/onboarding/terms/" data-terms-open>{c.payStep.agreementLink}</a>.</span>
             </label>
-            <button id="ob-pay" class="btn btn-full mt-5" type="submit" data-live={live ? 'true' : 'false'} disabled={!live}>{c.payStep.cta}<Arrow /></button>
-            {live
-              ? <p class="ob-small mt-3 text-center">{c.payStep.secure}</p>
-              : <p class="ob-small mt-3 text-center">{c.payStep.offNote}</p>}
+            <label class="trial-check">
+              <input id="ob-auth" name="authorizedCharges" value="Yes" type="checkbox" required />
+              <span>{c.payStep.authorize}</span>
+            </label>
+            <button id="ob-pay" class="btn btn-full mt-5" type="submit" data-live={live ? 'true' : 'false'} disabled><span data-pay-label>{c.payStep.cta}</span></button>
+            <p class="trial-error" id="ob-pay-error" role="alert" hidden></p>
+            <noscript><p class="trial-small">Turn on JavaScript to sign and continue to payment.</p></noscript>
+            <p class="trial-small">{live ? c.payStep.secure : c.payStep.offNote}</p>
+            {site.contactEmail && <p class="trial-small">{c.payStep.cancelHow} <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
           </form>
         </div>
       </section>
@@ -114,10 +139,71 @@ const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=tru
   const pay = document.getElementById('ob-pay') as HTMLButtonElement | null;
   const live = pay?.dataset.live === 'true';
 
-  // The payment button stays off until the box is ticked (without scripts, the required box still blocks the form).
-  const sync = () => { if (pay && live && box) pay.disabled = !box.checked; };
+  // The button stays off until both boxes are ticked.
+  const auth = document.getElementById('ob-auth') as HTMLInputElement | null;
+  const sync = () => { if (pay && live && box && auth) pay.disabled = !(box.checked && auth.checked); };
   box?.addEventListener('change', sync);
+  auth?.addEventListener('change', sync);
   sync();
+
+  // Sign, save the signature with Netlify, and only then continue to payment.
+  const signForm = document.getElementById('ob-pay-form') as HTMLFormElement | null;
+  if (signForm && pay) {
+    const errors = JSON.parse(signForm.dataset.errors || '{}') as Record<string, string>;
+    const label = signForm.querySelector<HTMLElement>('[data-pay-label]')!;
+    const fail = document.getElementById('ob-pay-error')!;
+    const idle = label.textContent!;
+    const field = (name: string) => signForm.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
+    const clean = (v: string) => v.trim().replace(/\s+/g, ' ').toLowerCase();
+    const setErr = (name: string, msg: string) => {
+      const out = document.getElementById(`se-${name}`)!;
+      out.textContent = msg; out.hidden = !msg;
+      field(name).setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+    const valid = (name: string) => {
+      const v = field(name).value.trim();
+      if (name === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (name === 'signature') return !!v && clean(v) === clean(field('legalName').value);
+      return !!v;
+    };
+    const names = ['legalName', 'businessName', 'positionTitle', 'email', 'signature'];
+    names.forEach((n) => field(n).addEventListener('input', () => { if (valid(n)) setErr(n, ''); }));
+    // Coming back from Stripe with the Back button should leave the button usable.
+    window.addEventListener('pageshow', () => { label.textContent = idle; pay.removeAttribute('aria-busy'); sync(); });
+
+    signForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!live || !box?.checked || !auth?.checked) return;
+      fail.hidden = true;
+      names.forEach((n) => setErr(n, valid(n) ? '' : errors[n]));
+      const bad = names.find((n) => !valid(n));
+      if (bad) { field(bad).focus(); return; }
+      field('acceptedAt').value = new Date().toISOString();
+      pay.disabled = true; pay.setAttribute('aria-busy', 'true'); label.textContent = signForm.dataset.saving!;
+      try {
+        const res = await fetch('/', {
+          method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(signForm) as unknown as Record<string, string>).toString(),
+        });
+        // Success needs a 2xx that Netlify itself served (other servers may answer 200 to any POST).
+        const fromNetlify = res.headers.has('x-nf-request-id') || /netlify/i.test(res.headers.get('server') || '');
+        if (!res.ok || !fromNetlify) throw new Error('Not accepted by Netlify (status ' + res.status + ')');
+        window.location.assign(signForm.dataset.pay!);
+      } catch (err) {
+        console.error(err);
+        fail.textContent = signForm.dataset.failed!; fail.hidden = false;
+        label.textContent = idle; pay.removeAttribute('aria-busy'); sync();
+      }
+    });
+  }
+
+  // Show the real first-charge date: today plus the free-trial length.
+  const begins = document.querySelector<HTMLElement>('[data-begins]');
+  if (begins) {
+    const d = new Date();
+    d.setDate(d.getDate() + Number(begins.dataset.days));
+    begins.textContent = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
 
   document.querySelectorAll<HTMLAnchorElement>('[data-terms-open]').forEach((a) => {
     a.addEventListener('click', (e) => {
@@ -126,9 +212,9 @@ const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=tru
   });
   document.querySelectorAll('[data-terms-close]').forEach((b) => b.addEventListener('click', () => dlg?.close()));
   document.querySelector('[data-terms-agree]')?.addEventListener('click', () => {
-    if (box && !box.disabled) { box.checked = true; box.dispatchEvent(new Event('change')); }
+    if (box) { box.checked = true; box.dispatchEvent(new Event('change')); }
     dlg?.close();
-    (live ? pay : box)?.focus();
+    (auth && !auth.checked ? auth : live ? pay : box)?.focus();
   });
   dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 </script>

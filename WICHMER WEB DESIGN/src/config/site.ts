@@ -24,7 +24,7 @@ export const site = {
   onboardingFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfgny832FkPgnoKhJ2fY9Fko9myxKSGGPlXHUb8mz5ydjQHXw/viewform' as string | null,
   // Stripe Payment Link for the $47-a-month subscription. Paste it here and the "Agree and continue to payment" button turns on.
   // null = the button stays switched off. (In Stripe, add a 14-day free trial so the first charge lands 14 days after setup.)
-  onboardingPaymentUrl: null as string | null,
+  onboardingPaymentUrl: 'https://buy.stripe.com/9B628repR1Yp2fW9BQaMU05' as string | null,
 
   // The free-preview form. By default it is a Netlify Form (submissions appear in the Netlify dashboard under
   // Forms, and email notifications are set up there). Set tallyEmbedUrl to use a Tally embed instead.

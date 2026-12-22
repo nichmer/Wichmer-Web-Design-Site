@@ -15,12 +15,12 @@ import { site } from '../config/site';
         <p class="lede-light text-[1.0625rem]">{c.body}</p>
       </div>
     </div>
-    <div class="on-dark rounded-3xl p-7 md:p-9" data-reveal>
+    <div class="on-dark sheen rounded-3xl p-7 md:p-9" data-reveal>
       <div class="price-compare">
         <p class="text-[.8rem] font-extrabold uppercase tracking-[.14em] text-sage">{c.compare.lead}</p>
         <p class="display mt-2 flex flex-wrap items-baseline gap-x-5 text-[clamp(3rem,1.8rem+6vw,4.8rem)] leading-none">
           <del class="scratch" aria-hidden="true">{c.compare.was}</del>
-          <span class="text-lime" aria-hidden="true">{c.compare.now}</span>
+          <span class="text-tan" aria-hidden="true">{c.compare.now}</span>
           <span class="sr-only">{c.compare.lead} {c.compare.was}. With me a website preview is {c.compare.now}.</span>
         </p>
         <p class="mt-2 text-[1.15rem] font-bold text-on-forest-mute">{c.compare.tail}</p>
@@ -35,12 +35,12 @@ import { site } from '../config/site';
       <ul class="mt-3 grid gap-3">
         {c.included.map((i) => (
           <li class="flex items-start gap-3 text-[1.0625rem] font-semibold">
-            <svg class="mt-1 flex-none text-lime" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{i}
+            <svg class="mt-1 flex-none text-tan" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{i}
           </li>
         ))}
       </ul>
       <a href="#preview" class="btn btn-block mt-8" data-cta>{c.cta}<Arrow /></a>
-      {site.checkoutUrl && <p class="mt-4 text-center text-[.95rem] font-semibold text-on-forest-mute">Already seen your preview? <a href="/start/" class="font-bold text-warm underline underline-offset-4 hover:text-lime">Start your website</a></p>}
+      {site.checkoutUrl && <p class="mt-4 text-center text-[.95rem] font-semibold text-on-forest-mute">Already seen your preview? <a href="/start/" class="font-bold text-warm underline underline-offset-4 hover:text-tan">Start your website</a></p>}
     </div>
   </div>
 </section>

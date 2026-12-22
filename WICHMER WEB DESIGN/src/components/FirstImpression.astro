@@ -9,14 +9,14 @@ const parts = (t: string) => t.split('**');
   <div class="wrap">
     <h2 class="display h2 text-forest" data-reveal>{c.headline}</h2>
     <div class="mt-8 grid gap-5 md:mt-10">
-      <div class="on-dark rounded-3xl p-7 md:p-10" data-reveal>
-        <p class="display text-[clamp(6rem,4rem+14vw,10rem)] leading-[.85] text-lime" aria-label={`${num(c.big.value)} percent`}><span class="count" data-count={num(c.big.value)} aria-hidden="true">{num(c.big.value)}</span><span aria-hidden="true">%</span></p>
+      <div class="on-dark sheen rounded-3xl p-7 md:p-10" data-reveal>
+        <p class="display text-[clamp(6rem,4rem+14vw,10rem)] leading-[.85] text-tan" aria-label={`${num(c.big.value)} percent`}><span class="count" data-count={num(c.big.value)} aria-hidden="true">{num(c.big.value)}</span><span aria-hidden="true">%</span></p>
         <p class="stat-text stat-dark mt-4 max-w-xl text-[1.3rem] md:text-[1.6rem]">{parts(c.big.text).map((t, i) => i % 2 ? <strong>{t}</strong> : t)}</p>
-        <p class="mt-5 text-[.9rem] text-on-forest-mute">Source: <a class="font-bold text-sage underline underline-offset-4 hover:text-lime" href={c.big.href} target="_blank" rel="noopener noreferrer">{c.big.source}</a></p>
+        <p class="mt-5 text-[.9rem] text-on-forest-mute">Source: <a class="font-bold text-sage underline underline-offset-4 hover:text-tan" href={c.big.href} target="_blank" rel="noopener noreferrer">{c.big.source}</a></p>
       </div>
       <div class="grid gap-5">
         {c.stats.map((s) => (
-          <div class="rounded-3xl border border-forest/15 bg-white p-6" data-reveal>
+          <div class="glass-light rounded-3xl p-6" data-reveal>
             <p class="display text-[3.4rem] text-forest" aria-label={`${num(s.value)} percent`}><span class="count" data-count={num(s.value)} aria-hidden="true">{num(s.value)}</span><span aria-hidden="true">%</span></p>
             <p class="stat-text stat-light mt-2 text-[1.15rem]">{parts(s.text).map((t, i) => i % 2 ? <strong>{t}</strong> : t)}</p>
             <p class="mt-3 text-[.85rem] text-mute">Source: <a class="font-bold text-forest underline underline-offset-4" href={s.href} target="_blank" rel="noopener noreferrer">{s.source}</a></p>
