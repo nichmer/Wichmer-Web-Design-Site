@@ -13,7 +13,7 @@ export interface Section { id: string; title: string; clauses?: Clause[]; blocks
 export const termsTitle = 'Website Design, Hosting & Maintenance Agreement';
 
 export const termsIntro: string[] = [
-  'This Website Design, Hosting & Maintenance Agreement (“Agreement”) is entered into between Wichmer Web Design (“Designer”) and the client who signs or electronically accepts it (“Client”). This Agreement becomes effective on the date the Client signs or electronically accepts it.',
+  'This Website Design, Hosting & Maintenance Agreement (“Agreement”) is entered into between Wichmer Web Design & Solutions (“Designer”) and the client who signs or electronically accepts it (“Client”). This Agreement becomes effective on the date the Client signs or electronically accepts it.',
   'By signing or accepting this Agreement, the Client agrees to the following terms.',
 ];
 
@@ -219,7 +219,7 @@ export const termsSections: Section[] = [
     blocks: [
       'By selecting “I Agree,” the Client electronically signs this Agreement and agrees to be bound by its terms. The Client confirms that they are authorized to enter into this Agreement on behalf of the identified business.',
       'Both parties consent to conducting this transaction electronically and agree that electronic acceptance has the same effect as a handwritten signature.',
-      'Service Provider: Nicholas Wichmer, doing business as Wichmer Web Design and Solutions.',
+      'Service Provider: Nicholas Wichmer, doing business as Wichmer Web Design & Solutions.',
       'This Agreement becomes effective upon the Client’s electronic acceptance.',
     ],
   },

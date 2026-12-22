@@ -1,6 +1,6 @@
 // Site-wide settings. Values left as `null` are treated as "not connected yet".
 export const site = {
-  name: 'Wichmer Web Design',
+  name: 'Wichmer Web Design & Solutions',
   tagline: 'Web design for St. Louis small businesses',
   description:
     'A free custom website preview for your St. Louis-area business. I design, build, host and maintain your site for $47 a month with a $0 upfront build fee.',

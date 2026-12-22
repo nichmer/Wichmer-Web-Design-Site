@@ -141,7 +141,7 @@ export const preview = {
     skip: 'Not ready? No problem. I’ll send your preview either way.',
   },
   fine: 'No payment. No obligation.',
-  consent: 'By submitting, you agree that Wichmer Web Design may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts.',
+  consent: 'By submitting, you agree that Wichmer Web Design & Solutions may contact you about your preview by email, phone call or text message. Message and data rates may apply. Reply STOP to opt out of texts.',
 };
 
 export const process = {
@@ -183,7 +183,7 @@ export const start = {
 // Client onboarding page (/onboarding/): final design questionnaire, agreement and payment.
 export const onboarding = {
   eyebrow: 'Client onboarding',
-  headline: 'Thank you for choosing Wichmer Web Design.',
+  headline: 'Thank you for choosing Wichmer Web Design & Solutions.',
   body: 'Please take a moment to fill out the form below for your final design details, then review the agreement and complete payment.',
   timeline: [
     'Your design process starts once you’ve started your free trial below.',
@@ -210,7 +210,7 @@ export const onboarding = {
     after: 'After it begins, cancel with 30 days’ written notice.',
     agree: 'I have read and agree to the',
     agreementLink: 'Website Service Agreement',
-    authorize: 'I authorize Wichmer Web Design to charge my payment method $47 monthly following my free trial until canceled, subject to the agreement.',
+    authorize: 'I authorize Wichmer Web Design & Solutions to charge my payment method $47 monthly following my free trial until canceled, subject to the agreement.',
     cta: 'Agree & start free trial',
     signTitle: 'Your electronic signature',
     fields: {
