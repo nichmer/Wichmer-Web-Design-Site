@@ -217,7 +217,7 @@ export const termsSections: Section[] = [
   {
     id: '15', title: 'Electronic Signatures & Acceptance',
     blocks: [
-      'By selecting “I Agree,” the Client electronically signs this Agreement and agrees to be bound by its terms. The Client confirms that they are authorized to enter into this Agreement on behalf of the identified business.',
+      'By selecting “Agree & start free trial,” the Client electronically signs this Agreement and agrees to be bound by its terms. The Client confirms that they are authorized to enter into this Agreement on behalf of the identified business.',
       'Both parties consent to conducting this transaction electronically and agree that electronic acceptance has the same effect as a handwritten signature.',
       'Service Provider: Nicholas Wichmer, doing business as Wichmer Web Design & Solutions.',
       'This Agreement becomes effective upon the Client’s electronic acceptance.',

@@ -6,6 +6,9 @@ import TermsText from '../../components/TermsText.astro';
 import { onboarding as c } from '../../data/content';
 import { termsTitle, termsVersion, billingDelayDays } from '../../data/terms';
 import { site } from '../../config/site';
+import { contractText } from '../../data/contract-text';
+import { createHash } from 'node:crypto';
+const contractHash = createHash('sha256').update(contractText()).digest('hex');
 const live = !!site.onboardingPaymentUrl;
 const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=true` : null;
 ---
@@ -68,10 +71,11 @@ const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=tru
           <p class="trial-note">{c.payStep.beginsLead} <span data-begins data-days={billingDelayDays}>{c.payStep.beginsFallback}</span>{c.payStep.beginsTail} {c.payStep.after}</p>
 
           <form id="ob-pay-form" name="agreement" method="POST" action="/onboarding/" data-netlify="true" netlify-honeypot="bot-field" class="ob-agree-form trial-form form-glass" novalidate
-            data-pay={site.onboardingPaymentUrl ?? ''} data-saving={c.payStep.saving} data-failed={c.payStep.saveFailed} data-errors={JSON.stringify(c.payStep.errors)}>
+            data-pay={site.onboardingPaymentUrl ?? ''} data-saving={c.payStep.saving} data-failed={c.payStep.saveFailed} data-outdated={c.payStep.outdated} data-errors={JSON.stringify(c.payStep.errors)}>
             <input type="hidden" name="form-name" value="agreement" />
             <input type="hidden" name="agreementVersion" value={termsVersion} />
-            <input type="hidden" name="acceptedAt" value="" />
+            <input type="hidden" name="contractHash" value={contractHash} />
+            <input type="hidden" name="agreementId" value="" />
             <p class="hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
             <p class="sign-title">{c.payStep.signTitle}</p>
@@ -101,6 +105,7 @@ const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=tru
             <button id="ob-pay" class="btn btn-full mt-5" type="submit" data-live={live ? 'true' : 'false'} disabled><span data-pay-label>{c.payStep.cta}</span></button>
             <p class="trial-error" id="ob-pay-error" role="alert" hidden></p>
             <noscript><p class="trial-small">Turn on JavaScript to sign and continue to payment.</p></noscript>
+            <p class="trial-small">{c.payStep.recorded}</p>
             <p class="trial-small">{live ? c.payStep.secure : c.payStep.offNote}</p>
             {site.contactEmail && <p class="trial-small">{c.payStep.cancelHow} <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
           </form>
@@ -178,17 +183,26 @@ const formSrc = site.onboardingFormUrl ? `${site.onboardingFormUrl}?embedded=tru
       names.forEach((n) => setErr(n, valid(n) ? '' : errors[n]));
       const bad = names.find((n) => !valid(n));
       if (bad) { field(bad).focus(); return; }
-      field('acceptedAt').value = new Date().toISOString();
       pay.disabled = true; pay.setAttribute('aria-busy', 'true'); label.textContent = signForm.dataset.saving!;
       try {
-        const res = await fetch('/', {
-          method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(signForm) as unknown as Record<string, string>).toString(),
-        });
-        // Success needs a 2xx that Netlify itself served (other servers may answer 200 to any POST).
-        const fromNetlify = res.headers.has('x-nf-request-id') || /netlify/i.test(res.headers.get('server') || '');
-        if (!res.ok || !fromNetlify) throw new Error('Not accepted by Netlify (status ' + res.status + ')');
-        window.location.assign(signForm.dataset.pay!);
+        // The server records the time and IP address, builds and archives the signed PDF, and emails a copy.
+        field('agreementId').value = '';
+        const body = () => new URLSearchParams(new FormData(signForm) as unknown as Record<string, string>).toString();
+        const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+        const res = await fetch('/api/sign-agreement', { method: 'POST', headers, body: body() });
+        const out = await res.json().catch(() => null) as { ok?: boolean; agreementId?: string } | null;
+        if (res.status === 409) {
+          fail.textContent = signForm.dataset.outdated!; fail.hidden = false;
+          label.textContent = idle; pay.removeAttribute('aria-busy'); sync();
+          return;
+        }
+        if (!res.ok || !out?.ok || !out.agreementId) throw new Error('Signature not recorded (status ' + res.status + ')');
+        // Also log it in Netlify Forms so a new signing shows up there with its ID. Not required to continue.
+        field('agreementId').value = out.agreementId;
+        fetch('/', { method: 'POST', headers, body: body(), keepalive: true }).catch(() => {});
+        const next = new URL(signForm.dataset.pay!);
+        next.searchParams.set('client_reference_id', out.agreementId); // lets Stripe show which agreement was paid for
+        window.location.assign(next.toString());
       } catch (err) {
         console.error(err);
         fail.textContent = signForm.dataset.failed!; fail.hidden = false;
